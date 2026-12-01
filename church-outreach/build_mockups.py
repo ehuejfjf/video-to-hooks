@@ -134,6 +134,133 @@ CHURCHES = [
         ],
         "socials": ["Facebook", "Instagram", "YouTube"],
     },
+    # --- Round 2: English-speaking, non-Methodist churches (checked 1 Dec 2026) ---
+    {
+        "slug": "church-arise",
+        "name": "Church Arise",
+        "zh": "",
+        "short": "Church Arise",
+        "accent": "#c2410c", "accent2": "#fdeadb",
+        "tagline": "Building communities to transform communities.",
+        "intro": "Love God. Love His Word. Love your neighbour. A church family on Henderson Road with ministries for kids, youth, young adults, families and the international community.",
+        "eyebrow": "Welcome to Church Arise",
+        "services": [
+            ("Sunday", TBC, "Celebration Service", ""),
+            ("Weekly", TBC, "Connect Groups", ""),
+            ("Sunday", TBC, "Kids Arise!", "Children's ministry"),
+        ],
+        "address": "203 Henderson Road, #06-05, Singapore 159546",
+        "phone": "8918 6566",
+        "email": "Church office " + TBC,
+        "ministries": ["Kids Arise!", "Youth &amp; Young Adults", "Family Life", "International Ministry", "Worship", "Connect Groups"],
+        "news": [
+            ("Getting here", "Buses 5, 14, 131, 147, 167, 175 and more along Jalan Bukit Merah and Henderson Road.", "Directions"),
+            ("Messages", "Catch up on recent sermons, posted every week.", "Listen"),
+            ("Connect Groups", "Find a group near you and grow together during the week.", "Find a group"),
+        ],
+        "socials": ["Facebook group", "Instagram " + TBC, "YouTube " + TBC],
+    },
+    {
+        "slug": "risen-christian-assembly",
+        "name": "Risen Christian Assembly",
+        "zh": "",
+        "short": "RCA",
+        "accent": "#0f766e", "accent2": "#d9f2ee",
+        "tagline": "Experience the transforming presence of God.",
+        "intro": "An Assemblies of God church where everyone is welcome, from babies to youth to grandparents. Join us in person or online.",
+        "eyebrow": "Welcome home",
+        "services": [
+            ("Sunday", "10:00 AM", "English Service", "Mandarin runs at the same time"),
+            ("Thursday", "8:00 PM", "Holy Spirit Night", "Corporate prayer"),
+            ("1st &amp; 3rd Fri", "8:00 PM", "Small Groups", ""),
+        ],
+        "address": "Worship venue " + TBC + " · call 9862 7370",
+        "phone": "9862 7370",
+        "email": "admin@risen.sg",
+        "ministries": ["PeaceKidZ (0–12 months)", "JoyKidZ (toddlers)", "PowerKidZ", "Youth On Fire (13–20)", "Small Groups", "Food &amp; Fellowship"],
+        "news": [
+            ("Watch online", "Sunday service streams online, available until 3pm.", "Watch"),
+            ("Holy Spirit Night", "Every Thursday at 8pm. Experience God through corporate prayer.", "Join us"),
+            ("Youth On Fire", "Aged 13–20? Come and grow with others your age.", "Find out more"),
+        ],
+        "socials": ["Facebook " + TBC, "YouTube " + TBC, "Instagram " + TBC],
+    },
+    {
+        "slug": "harvest-force",
+        "name": "The Harvest Force",
+        "zh": "",
+        "short": "Harvest Force",
+        "accent": "#a16207", "accent2": "#f8eccf",
+        "tagline": "Grow in Christ. Glow with Christ. Go forth for Christ.",
+        "intro": "An Assemblies of God church on Henderson Road since May 1996. A community growing in covenant relationships with God and with one another.",
+        "eyebrow": "Welcome",
+        "services": [
+            ("Sunday", "10:00 AM", "English Service", "10am – 12pm"),
+            ("Sunday", "10:00 AM", "Royal Rangers", "Children &amp; youth"),
+            ("Thursday", "7:30 PM", "Power Night", "7:30 – 9pm"),
+            ("Saturday", "2:00 PM", "Mandarin Service", "2 – 3:30pm"),
+        ],
+        "address": "203B Henderson Road, #04-06 (Wing B), Singapore 159546",
+        "phone": TBC,
+        "email": "admin@harvestforce.org",
+        "ministries": ["Royal Rangers", "Children &amp; Youth", "Power Night prayer", "Cell groups " + TBC, "Missions " + TBC, "Worship"],
+        "news": [
+            ("Christmas", "Christmas services and celebrations " + TBC, "See dates"),
+            ("This Sunday", "Latest sermon and notes, updated every week.", "Listen"),
+            ("30 years in 2026", "Celebrating God's faithfulness since May 1996.", "Our story"),
+        ],
+        "socials": ["Facebook " + TBC, "YouTube " + TBC, "Instagram " + TBC],
+    },
+    {
+        "slug": "harvester-community-church",
+        "name": "Harvester Community Church",
+        "zh": "",
+        "short": "Harvester",
+        "accent": "#1d4ed8", "accent2": "#dfe8fc",
+        "tagline": "Imperfect people, a good God, a family for you.",
+        "intro": "Formerly Harvester Assembly of God. A multicultural church family with Indonesian, Filipino, Chinese and Hokkien fellowships, and cell groups for every life stage.",
+        "eyebrow": "Welcome to the Harvester family",
+        "services": [
+            ("Sunday", TBC, "English Service", ""),
+            ("Sunday", TBC, "Chinese &amp; Hokkien Ministry", ""),
+            ("Weekly", TBC, "Indonesian &amp; Filipino Fellowships", ""),
+        ],
+        "address": "165 Sims Avenue, Singapore 387606 " + TBC,
+        "phone": "6453 9293",
+        "email": "admin@harvester.org.sg",
+        "ministries": ["Children", "W.A.D Youth", "Family", "More Than Rubies", "Breakfast Ministry", "Missions"],
+        "news": [
+            ("Year-end camps", "Adults Camp 7–9 Dec and Youth Camp 14–17 Dec 2026. Register soon.", "Register"),
+            ("I'm new", "Find a cell group that fits your life stage and feel at home.", "Plan a visit"),
+            ("Missions", "Join a missions trail or exposure trip.", "Get involved"),
+        ],
+        "socials": ["Facebook", "Instagram", "YouTube " + TBC],
+    },
+    {
+        "slug": "bethany-christian-centre",
+        "name": "Bethany Christian Centre",
+        "zh": "",
+        "short": "Bethany",
+        "accent": "#7c3aed", "accent2": "#ede4fd",
+        "tagline": "A home for every generation in Serangoon, since 1987.",
+        "intro": "A Pentecostal charismatic church at 167 Yio Chu Kang Road, from the young to the golden years, united by God's love.",
+        "eyebrow": "Welcome to Bethany",
+        "services": [
+            ("Sunday", "10:30 AM", "English Service", ""),
+            ("Sunday", "10:30 AM", "Chinese Service", ""),
+            ("Sunday", "10:30 AM", "Royal Rangers", "Children &amp; youth"),
+        ],
+        "address": "167 Yio Chu Kang Road, Singapore 545620",
+        "phone": "6285 7151",
+        "email": "admin@bethany.sg",
+        "ministries": ["Royal Rangers", "Care Groups", "Young adults " + TBC, "Golden years " + TBC, "Prayer", "Missions " + TBC],
+        "news": [
+            ("Care Groups", "Meet in the 2nd and 4th week, Tuesday to Sunday, across 5 neighbourhoods.", "Find a group"),
+            ("Our story", "From a warehouse above a petrol kiosk in 1987 to our home at 167.", "Read more"),
+            ("Christmas", "Christmas services " + TBC, "See dates"),
+        ],
+        "socials": ["Facebook", "YouTube " + TBC, "Instagram " + TBC],
+    },
 ]
 
 CSS = """
@@ -219,7 +346,7 @@ def page(c):
     )
     mins = "".join(f'<span class="chip">{m}</span>' for m in c["ministries"])
     socials = " · ".join(c["socials"])
-    zh = f'<small>{c["zh"]}</small>' if c["zh"] else f'<small>{c["short"]}</small>'
+    zh = f'<small>{c["zh"]}</small>' if c["zh"] else (f'<small>{c["short"]}</small>' if c["short"] != c["name"] else '')
     css = CSS.replace("ACCENT2", c["accent2"]).replace("ACCENT", c["accent"])
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -234,7 +361,7 @@ def page(c):
 
 <div class="hero"><div class="wrap">
  <div>
-  <div class="eyebrow">Welcome · 欢迎</div>
+  <div class="eyebrow">{c.get('eyebrow', 'Welcome · 欢迎')}</div>
   <h1>{c['tagline']}</h1>
   <p>{c['intro']}</p>
   <div class="ctas"><a class="btn" href="#visit">Plan your visit</a><a class="btn ghost" href="#news">Watch online</a></div>
