@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f6b4f">
+<title>聖經 Chinese Bible</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" href="/icons/favicon.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="聖經">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="claude:search" content="A calm, green Chinese Bible app for language learners built on the Chinese Union Version (和合本): tap any word for pinyin, English meanings and a character breakdown. Search the whole Bible in Chinese or English or jump to a reference, swipe between chapters, highlight and bookmark verses, write notes, follow reading plans, read a daily verse and listen to chapters aloud. Has traditional and simplified characters, optional pinyin and World English Bible text, plus saved words with flashcards. Similar to a mobile Bible app with a pop-up Chinese dictionary.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600&family=Noto+Serif+SC:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f8f5,#0d1310);--card:light-dark(#ffffff,#151d19);--ink:light-dark(#15201b,#e7eee9);--mute:light-dark(#66736c,#93a39a);--line:light-dark(#e4e9e4,#222d27);
+--g:light-dark(#1f6b4f,#3f9d76);--gink:light-dark(#1f6b4f,#7fd1ab);--gsoft:light-dark(#e6f2eb,#183126);--soft:light-dark(#eff3ef,#18211d);
+--glass:light-dark(rgb(247 248 245/.82),rgb(13 19 16/.8));--sh:0 1px 2px rgb(0 0 0/.04),0 10px 30px rgb(20 40 30/.07);
+--h1:light-dark(#fff1a6,#4f4718);--h2:light-dark(#cfeed6,#1d4a2c);--h3:light-dark(#d3e5ff,#1c3553);--h4:light-dark(#ffd9e6,#55223a);--h5:light-dark(#ffdfbd,#553419);
+--fs:25px;--ease:cubic-bezier(.2,.8,.2,1);--safeb:env(safe-area-inset-bottom)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{overscroll-behavior-y:none}
+body{margin:0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px;min-width:44px;border-radius:14px;transition:transform .15s var(--ease),background .2s,color .2s,opacity .2s}
+button:active{transform:scale(.96)}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+input,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px;width:100%;transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus{outline:none;border-color:var(--g);box-shadow:0 0 0 4px var(--gsoft)}
+svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.zh{font-family:"Noto Serif TC","Noto Serif SC",serif}
+.simp .zh,.simp .zhtxt,.simp .big,.simp .zw{font-family:"Noto Serif SC",serif}
+.top{position:fixed;top:0;left:0;right:0;z-index:15;background:var(--glass);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid transparent;padding:env(safe-area-inset-top) max(8px,calc((100% - 760px)/2)) 0;transition:transform .35s var(--ease),border-color .3s}
+.top.lined{border-bottom-color:var(--line)}
+.top.hide{transform:translateY(-100%)}
+.bar{display:flex;align-items:center;gap:2px;height:56px}
+.bar h1{flex:1;margin:0;font-size:22px;font-weight:700;letter-spacing:-.02em;padding-left:10px}
+.refbtn{display:flex;align-items:center;gap:8px;padding:0 14px 0 10px;font-weight:600;margin-right:auto}
+.refbtn .zh{font-size:21px;font-weight:600}
+.refbtn small{color:var(--mute);font-size:13px;font-weight:500}
+.refbtn svg{width:16px;height:16px;color:var(--mute)}
+.ib{display:grid;place-items:center;color:var(--ink)}
+.ib.on{color:#fff;background:var(--g)}
+.aa{font:600 17px Inter,sans-serif;letter-spacing:-.02em}
+.view{max-width:760px;margin:0 auto;padding:calc(72px + env(safe-area-inset-top)) 20px calc(120px + var(--safeb))}
+.view.enter{animation:vin .35s var(--ease)}
+@keyframes vin{from{opacity:0;transform:translateY(8px)}}
+.install{background:var(--card);border-radius:22px;box-shadow:var(--sh);padding:16px 18px;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+.install img{width:52px;height:52px;border-radius:14px}
+.install .t{flex:1}.install .t b{display:block}.install .t span{color:var(--mute);font-size:14px}
+.steps{margin:8px 0 0;padding-left:22px}.steps li{margin:8px 0}
+textarea,input{user-select:text;-webkit-user-select:text}
+.hint{color:var(--mute);font-size:14px;margin:0 0 14px}
+.tip{display:flex;gap:12px;align-items:center;background:var(--gsoft);color:var(--gink);border-radius:18px;padding:10px 6px 10px 16px;font-size:14px;font-weight:500;margin-bottom:18px}
+.tip span{flex:1}
+.tip .ib{color:inherit}
+#page{transition:transform .3s var(--ease),opacity .3s}
+#page.in-l{animation:inl .38s var(--ease)}#page.in-r{animation:inr .38s var(--ease)}
+@keyframes inl{from{opacity:0;transform:translateX(-40px)}}@keyframes inr{from{opacity:0;transform:translateX(40px)}}
+.chead{text-align:center;margin:6px 0 22px}
+.chead .zh{font-size:15px;color:var(--mute);letter-spacing:.2em}
+.chead .n{font:600 56px/1 "Noto Serif TC",serif;color:var(--gink);margin-top:4px}
+.zhtxt{font-family:"Noto Serif TC",serif;font-size:var(--fs);line-height:1.95}
+.v{margin:0 -6px .45em;padding:0 6px;border-radius:8px;transition:background .3s}
+.v sup{font:600 12px Inter,sans-serif;color:var(--gink);vertical-align:.95em;cursor:pointer;padding:8px 5px 8px 2px;opacity:.85}
+.v .mk{display:inline-block;vertical-align:.45em;color:var(--gink);margin-right:2px}
+.v .mk svg{width:13px;height:13px}
+.v.c1{background:var(--h1)}.v.c2{background:var(--h2)}.v.c3{background:var(--h3)}.v.c4{background:var(--h4)}.v.c5{background:var(--h5)}
+.v.reading{background:var(--gsoft)}
+.v.flash{animation:fl 1.8s var(--ease)}
+@keyframes fl{0%,35%{background:var(--gsoft)}}
+.w{cursor:pointer;border-radius:5px;padding:0 1px;transition:background .2s}
+@media(hover:hover){.w:hover{background:var(--soft)}}
+.w.sv{text-decoration:underline dotted var(--gink) 2px;text-underline-offset:6px}
+.w.on{background:var(--gsoft);box-shadow:0 0 0 2px var(--gsoft)}
+ruby{ruby-position:over}
+rt{font:400 calc(var(--fs)*.42) Inter,sans-serif;color:var(--mute)}
+.py .zhtxt{line-height:2.35}
+.en{font:15px/1.55 Inter,system-ui,sans-serif;color:var(--mute);margin:-.3em 0 1.1em}
+.endnav{display:grid;grid-template-columns:auto 1fr;gap:10px;margin-top:36px}
+.next{background:var(--g);color:#fff;border-radius:20px;padding:14px 20px;text-align:left;display:flex;align-items:center;gap:12px;box-shadow:var(--sh)}
+.next span{flex:1}.next small{display:block;opacity:.8;font-size:13px}.next b{font-size:17px}
+.prevb{border:1px solid var(--line);border-radius:20px;padding:0 18px;background:var(--card)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 18px;border-radius:999px;font-weight:600;font-size:15px;background:var(--soft)}
+.btn.pri{background:var(--g);color:#fff}
+.btn svg{width:18px;height:18px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:flex;background:var(--soft);border-radius:999px;padding:4px;gap:2px}
+.seg button{flex:1;border-radius:999px;font-weight:600;font-size:14px;color:var(--mute);min-height:38px;padding:0 12px;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.1)}
+.sw2{width:52px;height:32px;min-height:32px;min-width:52px;border-radius:999px;background:var(--line);position:relative}
+.sw2::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0/.25);transition:transform .25s var(--ease)}
+.sw2[aria-pressed=true]{background:var(--g)}
+.sw2[aria-pressed=true]::after{transform:translateX(20px)}
+.opt{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.opt>span{flex:1;font-weight:500}
+.opt small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--g);height:32px;box-shadow:none}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:16;background:var(--glass);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 8px calc(6px + var(--safeb))}
+.tabs button{flex:1;max-width:140px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0;font-size:11.5px;font-weight:600;color:var(--mute)}
+.tabs i{display:grid;place-items:center;width:58px;height:30px;border-radius:999px;transition:background .25s var(--ease)}
+.tabs button.on{color:var(--gink)}
+.tabs button.on i{background:var(--gsoft)}
+#scrim{position:fixed;inset:0;z-index:19;background:rgb(5 15 10/.32);opacity:0;pointer-events:none;transition:opacity .3s}
+#scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;margin:0 auto;max-width:640px;background:var(--card);border-radius:26px 26px 0 0;box-shadow:0 -12px 50px rgb(0 0 0/.18);max-height:82vh;overflow:auto;overscroll-behavior:contain;transform:translateY(105%);transition:transform .38s var(--ease);padding:0 22px calc(26px + var(--safeb))}
+.sheet.open{transform:none}
+.sheet.drag{transition:none}
+.grab{position:sticky;top:0;background:var(--card);padding:10px 0 4px;z-index:1;touch-action:none;cursor:grab}
+.grab::before{content:"";display:block;width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto}
+.sh-top{display:flex;align-items:center;gap:6px;margin-top:4px}
+.big{font-family:"Noto Serif TC",serif;font-size:48px;line-height:1.1;font-weight:600;flex:1;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.big small{font-size:18px;color:var(--mute);font-weight:400}
+.sh-t{flex:1;font-weight:700;font-size:18px;letter-spacing:-.01em}
+.pyb{font-size:22px;font-weight:600;color:var(--gink);margin-top:10px}
+.defs{margin:4px 0 0;padding-left:20px}
+.defs li{margin:3px 0}
+.lab{font-size:12px;font-weight:600;color:var(--mute);margin:20px 0 8px;letter-spacing:.02em}
+.chars{display:flex;flex-wrap:wrap;gap:8px}
+.chars button{background:var(--soft);padding:8px 14px;display:flex;flex-direction:column;align-items:center;line-height:1.25;max-width:170px;border-radius:16px}
+.chars b{font-family:"Noto Serif TC",serif;font-size:26px}
+.simp .chars b{font-family:"Noto Serif SC",serif}
+.chars span{font-size:12px;color:var(--mute);text-align:center}
+.ctx{margin-top:18px;padding:14px 16px;background:var(--soft);border-radius:18px;font-size:14.5px;color:var(--mute)}
+.ctx b{color:var(--ink)}
+.sw{display:flex;gap:12px;flex-wrap:wrap}
+.sw button{width:42px;height:42px;min-width:42px;min-height:42px;border-radius:50%;border:2px solid transparent;box-shadow:inset 0 0 0 1px rgb(0 0 0/.08)}
+.sw button.on{border-color:var(--g);box-shadow:0 0 0 3px var(--gsoft)}
+.sw .c0{display:grid;place-items:center;background:var(--soft);color:var(--mute)}
+.vtxt{font-size:21px;line-height:1.75;margin:6px 0 4px}
+.panel{scroll-padding-top:calc(70px + env(safe-area-inset-top));position:fixed;inset:0;z-index:25;background:var(--bg);overflow:auto;transform:translateY(100%);visibility:hidden;transition:transform .42s var(--ease),visibility 0s .42s}
+.panel.open{transform:none;visibility:visible;transition:transform .42s var(--ease)}
+.ph{position:sticky;top:0;z-index:1;background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);display:flex;align-items:center;gap:8px;padding:calc(6px + env(safe-area-inset-top)) max(10px,calc((100% - 760px)/2)) 6px}
+.ph h2{flex:1;margin:0;font-size:19px;font-weight:700}
+.pb{max-width:760px;margin:0 auto;padding:8px 20px 60px}
+.blist{list-style:none;margin:0;padding:0}
+.blist>li{border-bottom:1px solid var(--line)}
+.blist .bk{width:100%;display:flex;align-items:center;gap:12px;padding:10px 4px;text-align:left;border-radius:0}
+.blist .bk .zh{font-size:19px;flex:1}
+.blist .bk small{color:var(--mute);font-size:14px}
+.blist .cur .zh{color:var(--gink);font-weight:600}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px;padding:4px 0 16px;animation:vin .3s var(--ease)}
+.cg button{background:var(--card);border:1px solid var(--line);font-weight:600;border-radius:14px}
+.cg button.rd2{background:var(--gsoft);border-color:transparent;color:var(--gink)}
+.cg button.cur{background:var(--g);color:#fff;border-color:var(--g)}
+.greet{font-size:30px;font-weight:700;letter-spacing:-.03em;margin:4px 0 2px}
+.greet+p{margin:0 0 20px;color:var(--mute)}
+.votd{background:linear-gradient(150deg,#22775a,#164c39);color:#fff;border-radius:28px;padding:22px 22px 18px;margin-bottom:22px;box-shadow:0 18px 40px rgb(22 76 57/.25)}
+.votd .lab{color:rgb(255 255 255/.75);margin:0 0 10px}
+.votd .zhtxt{font-size:calc(var(--fs) + 1px);line-height:1.85}
+.votd .w:hover,.votd .w.on{background:rgb(255 255 255/.18);box-shadow:none}
+.votd .w.sv{text-decoration-color:#fff}
+.votd rt{color:rgb(255 255 255/.7)}
+.votd .en{color:rgb(255 255 255/.85);margin:8px 0 14px}
+.votd .rf{font-weight:600;font-size:14px;opacity:.9;flex:1 1 100%}
+.votd .btn{background:rgb(255 255 255/.16);color:#fff}
+.votd .btn.pri{background:#fff;color:#164c39}
+.votd .sk{opacity:.25}
+.card{background:var(--card);border-radius:22px;box-shadow:var(--sh);padding:16px 18px;width:100%;text-align:left;display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.card .t{flex:1}.card .t b{display:block;font-size:16px}.card .t span{color:var(--mute);font-size:14px}
+.card .ico{width:46px;height:46px;border-radius:14px;background:var(--gsoft);color:var(--gink);display:grid;place-items:center;flex:none}
+.card>svg{color:var(--mute)}
+.sec{margin:28px 0 10px}
+.sec h3{margin:0;font-size:18px;letter-spacing:-.01em}
+.hs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:2px 20px 14px;scrollbar-width:none}
+.hs::-webkit-scrollbar{display:none}
+.pc{flex:0 0 min(220px,66%);scroll-snap-align:start;background:var(--card);border-radius:22px;box-shadow:var(--sh);padding:16px;text-align:left;display:flex;flex-direction:column;gap:4px;min-height:150px}
+.pc .zh{font-size:26px;color:var(--gink);font-weight:600}
+.pc b{font-size:15px}.pc span{color:var(--mute);font-size:13px;flex:1}
+.bar2{height:6px;background:var(--soft);border-radius:3px;overflow:hidden}
+.bar2 i{display:block;height:100%;background:var(--g);border-radius:3px;transition:width .5s var(--ease)}
+.stat{color:var(--mute);font-size:14px;text-align:center;margin-top:18px}
+.sbox{position:relative;margin-bottom:14px}
+.sbox svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--mute);width:20px;height:20px}
+.sbox input{padding-left:46px;height:52px;border-radius:18px;box-shadow:var(--sh);border-color:transparent}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{background:var(--card);box-shadow:var(--sh);border-radius:999px;padding:0 16px;font-weight:500}
+.chips .zh{font-size:18px}
+.res{list-style:none;margin:0;padding:0}
+.res li{border-bottom:1px solid var(--line)}
+.res button{display:block;width:100%;text-align:left;padding:14px 2px;border-radius:0}
+.res .rf{font-weight:600;font-size:13px;color:var(--gink)}
+.res .z{font-family:"Noto Serif TC",serif;font-size:19px;line-height:1.65;margin-top:2px}
+.simp .res .z{font-family:"Noto Serif SC",serif}
+.res .e{font-size:14px;color:var(--mute)}
+mark{background:var(--h1);color:inherit;border-radius:3px;padding:0 1px}
+.jump{background:var(--g);color:#fff;border-radius:18px;width:100%;text-align:left;padding:14px 18px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.jump span{flex:1}
+.vl{list-style:none;margin:0;padding:0}
+.vl li{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:10px 6px 10px 16px;margin-bottom:10px;animation:vin .3s var(--ease)}
+.vl .zw{font-family:"Noto Serif TC",serif;font-size:28px;min-width:2.2em}
+.vl .m{flex:1}
+.vl .m div{color:var(--mute);font-size:14px}
+.vl .m .z{font-family:"Noto Serif TC",serif;color:var(--ink);font-size:17px;line-height:1.6}
+.simp .vl .m .z{font-family:"Noto Serif SC",serif}
+.vl .rf{font-weight:600;color:var(--gink);font-size:13px}
+.vl .open{flex:1;text-align:left;padding:2px 0}
+.vl .ib{color:var(--mute)}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.empty{color:var(--mute);text-align:center;padding:40px 10px}
+.fc{background:var(--card);border-radius:28px;box-shadow:var(--sh);padding:40px 20px;text-align:center;margin:14px 0 18px;min-height:280px;display:flex;flex-direction:column;justify-content:center;gap:10px;cursor:pointer}
+.fc .big{justify-content:center;font-size:72px;flex:none}
+.days{list-style:none;margin:0;padding:0}
+.days li{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:4px 0}
+.days .d{flex:1;text-align:left;padding:6px 0;border-radius:0}
+.chk{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;min-width:30px;min-height:30px}
+.chk.on{background:var(--g);border-color:var(--g);color:#fff}
+.chk svg{width:16px;height:16px;stroke-width:2.5}
+#load{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;background:var(--bg);z-index:50;transition:opacity .4s}
+#load .logo{width:72px;height:72px;border-radius:22px;background:linear-gradient(150deg,#22775a,#164c39);display:grid;place-items:center;color:#fff;font:600 34px "Noto Serif TC",serif;box-shadow:0 14px 30px rgb(22 76 57/.3)}
+.prog{height:4px;background:var(--soft);border-radius:2px;width:180px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--g);transition:width .2s}
+.sk{height:22px;border-radius:8px;background:linear-gradient(90deg,var(--soft),var(--line),var(--soft));background-size:200% 100%;animation:sk 1.2s infinite;margin:14px 0}
+@keyframes sk{to{background-position:-200% 0}}
+.toast{position:fixed;left:50%;bottom:calc(92px + var(--safeb));transform:translate(-50%,10px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;z-index:60;font-weight:600;font-size:14px;opacity:0;transition:opacity .25s,transform .25s var(--ease);pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="load"><div class="logo">聖</div><div class="prog"><i id="pbar"></i></div></div>
+
+<header class="top" id="top">
+<div class="bar">
+<button class="refbtn" id="pick" aria-label="Choose book and chapter"><span class="zh" id="rzh">聖經</span><small id="ren"></small><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+<h1 id="hdT" hidden></h1>
+<button class="ib" id="listen" aria-label="Listen to this chapter"><svg viewBox="0 0 24 24"><path d="M3 14v-2a9 9 0 0118 0v2"/><rect x="3" y="14" width="4" height="7" rx="2"/><rect x="17" y="14" width="4" height="7" rx="2"/></svg></button>
+<button class="ib aa" id="opts" aria-label="Reading settings">Aa</button>
+</div>
+</header>
+
+<section class="view" id="vToday" hidden></section>
+<main class="view" id="vRead" hidden><div id="page"></div></main>
+<section class="view" id="vSearch" hidden>
+<form class="sbox" id="sForm"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="sq" type="search" enterkeyhint="search" placeholder="Search words or John 3:16" autocomplete="off" aria-label="Search the Bible"></form>
+<div id="sOut"></div>
+</section>
+<section class="view" id="vSaved" hidden></section>
+
+<nav class="tabs" aria-label="Sections">
+<button data-tab="today"><i><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg></i>Today</button>
+<button data-tab="read"><i><svg viewBox="0 0 24 24"><path d="M2 5h7a3 3 0 013 3v12a2 2 0 00-2-2H2zM22 5h-7a3 3 0 00-3 3v12a2 2 0 012-2h8z"/></svg></i>Bible</button>
+<button data-tab="search"><i><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></i>Search</button>
+<button data-tab="saved"><i><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></i>Saved</button>
+</nav>
+
+<div id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="Details"><div class="grab" id="grab"></div><div id="shB"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<div class="panel" id="pPick" role="dialog" aria-label="Choose a passage">
+<div class="ph"><button class="ib" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><h2>Books</h2><div class="seg" id="pkSeg"></div></div>
+<div class="pb"><ul class="blist" id="pkB"></ul></div>
+</div>
+<div class="panel" id="pPlan" role="dialog" aria-label="Reading plan">
+<div class="ph"><button class="ib" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><h2 id="plT">Plan</h2></div>
+<div class="pb" id="plB"></div>
+</div>
+
+<script>
+{
+const EN=['Genesis','Exodus','Leviticus','Numbers','Deuteronomy','Joshua','Judges','Ruth','1 Samuel','2 Samuel','1 Kings','2 Kings','1 Chronicles','2 Chronicles','Ezra','Nehemiah','Esther','Job','Psalms','Proverbs','Ecclesiastes','Song of Songs','Isaiah','Jeremiah','Lamentations','Ezekiel','Daniel','Hosea','Joel','Amos','Obadiah','Jonah','Micah','Nahum','Habakkuk','Zephaniah','Haggai','Zechariah','Malachi','Matthew','Mark','Luke','John','Acts','Romans','1 Corinthians','2 Corinthians','Galatians','Ephesians','Philippians','Colossians','1 Thessalonians','2 Thessalonians','1 Timothy','2 Timothy','Titus','Philemon','Hebrews','James','1 Peter','2 Peter','1 John','2 John','3 John','Jude','Revelation'];
+const ZA=['創','出','利','民','申','書','士','得','撒上','撒下','王上','王下','代上','代下','拉','尼','斯','伯','詩','箴','傳','歌','賽','耶','哀','結','但','何','珥','摩','俄','拿','彌','鴻','哈','番','該','亞','瑪','太','可','路','約','徒','羅','林前','林後','加','弗','腓','西','帖前','帖後','提前','提後','多','門','來','雅','彼前','彼後','約一','約二','約三','猶','啟'];
+const ALIAS={psalm:18,ps:18,song:21,'song of solomon':21,jn:42,mt:39,mk:40,lk:41,rom:44,gen:0,ex:1,rev:65,heb:57,prov:19,isa:22,jer:23,eph:48,phil:49,col:50,gal:47,jas:58};
+const slug=i=>EN[i].toLowerCase().replace(/ /g,'-');
+const PYFIX={'地':'di4','著':'zhe5','着':'zhe5','了':'le5','的':'de5','得':'de2','為':'wei4','說':'shuo1','長':'zhang3','行':'xing2','重':'zhong4','都':'dou1','和':'he2','要':'yao4','還':'hai2','將':'jiang1'};
+const VOTD=[[42,3,16],[18,23,1],[19,3,5],[49,4,13],[44,8,28],[22,40,31],[23,29,11],[39,11,28],[5,1,9],[18,46,1],[45,13,4],[47,5,22],[48,2,8],[57,11,1],[42,14,6],[39,6,33],[18,119,105],[44,12,2],[54,1,7],[61,4,8],[42,1,1],[0,1,1],[39,5,9],[18,27,1],[22,41,10],[49,4,6],[44,5,8],[59,5,7],[39,28,20],[18,37,4],[24,3,22],[32,6,8],[42,15,13],[58,1,5],[50,3,23],[57,13,8],[42,8,32],[19,16,3],[18,121,1],[46,5,17]];
+const COLORS=['','var(--h1)','var(--h2)','var(--h3)','var(--h4)','var(--h5)'];
+const CNAMES=['None','Yellow','Green','Blue','Pink','Orange'];
+const SUGG=[['愛','love'],['平安','peace'],['信心','faith'],['恩典','grace'],['喜樂','joy'],['盼望','hope'],['光','light'],['生命','life']];
+const range=(b,a,z)=>Array.from({length:z-a+1},(_,i)=>[[b,a+i]]);
+const PLANS=[
+ {id:'john',n:'Gospel of John',z:'約翰福音',d:'21 days · a good first book',days:()=>range(42,1,21)},
+ {id:'mark',n:'Mark',z:'馬可福音',d:'16 days · short and lively',days:()=>range(40,1,16)},
+ {id:'prov',n:'Proverbs',z:'箴言',d:'31 days · one a day',days:()=>range(19,1,31)},
+ {id:'psalms',n:'Psalms',z:'詩篇',d:'30 days · five a day',days:()=>Array.from({length:30},(_,i)=>Array.from({length:5},(_,j)=>[18,i*5+j+1]))},
+ {id:'gen',n:'Genesis',z:'創世記',d:'50 days · where it begins',days:()=>range(0,1,50)},
+ {id:'nt',n:'New Testament',z:'新約',d:'260 days · one chapter a day',days:()=>{const o=[];for(let b=39;b<66;b++)for(let c=1;c<=BOOKS[b][1];c++)o.push([[b,c]]);return o}}
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const isHan=s=>/[\u3400-\u9fff\uf900-\ufaff]/.test(s);
+const store={get(k,d){try{const v=localStorage.getItem('cbr-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('cbr-'+k,JSON.stringify(v))}catch(e){}}};
+const dstr=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>dstr(new Date());
+const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
+const I={bm:'<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>',note:'<svg viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4z"/></svg>',x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',copy:'<svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="3"/><path d="M5 15V6a2 2 0 012-2h9"/></svg>',ok:'<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>',back:'<svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>',fwd:'<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>',spk:'<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 010 6M19 6a8 8 0 010 12"/></svg>',book:'<svg viewBox="0 0 24 24"><path d="M2 5h7a3 3 0 013 3v12a2 2 0 00-2-2H2zM22 5h-7a3 3 0 00-3 3v12a2 2 0 012-2h8z"/></svg>',cards:'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="14" rx="3"/><path d="M7 3h11a3 3 0 013 3v11"/></svg>'};
+
+let D={},M={},BOOKS=[];
+const cache=new Map(),loaded=[];
+let S=Object.assign({script:'t',py:false,en:false,fs:25,rate:.85,b:42,c:3},store.get('set',{}));
+let saved=store.get('saved',{}),HL=store.get('hl',{}),BM=store.get('bm',{}),NT=store.get('notes',{}),RD=store.get('read',{}),DAYS=store.get('days',{}),PL=store.get('plans',{}),RECENT=store.get('recent',[]);
+let cur=null,tab='',readY=0;
+
+function tone(p){
+  return p.split(' ').map(s=>{
+    let m=s.match(/^([a-zA-Zü:]+)([1-5])$/);if(!m)return s;
+    let w=m[1].replace(/u:/g,'ü').replace(/U:/g,'Ü'),t=+m[2];
+    if(t===5)return w;
+    const mk={a:'āáǎà',e:'ēéěè',i:'īíǐì',o:'ōóǒò',u:'ūúǔù','ü':'ǖǘǚǜ',A:'ĀÁǍÀ',E:'ĒÉĚÈ',O:'ŌÓǑÒ'};
+    let i=w.search(/[aeAE]/);
+    if(i<0)i=w.search(/ou|OU|Ou/);
+    if(i<0){for(let k=w.length-1;k>=0;k--)if(/[aeiouüAEIOUÜ]/.test(w[k])){i=k;break}}
+    if(i<0||!mk[w[i]])return w;
+    return w.slice(0,i)+mk[w[i]][t-1]+w.slice(i+1);
+  }).join(' ');
+}
+const chS=s=>[...s].map(c=>M[c]||c).join('');
+const simpOf=t=>{const e=D[t];return e&&e[0][0].length===t.length?e[0][0]:chS(t)};
+const show=t=>S.script==='s'?simpOf(t):t;
+const showTxt=t=>S.script==='s'?chS(t):t;
+const bookName=i=>showTxt(BOOKS[i][0]);
+const refEN=(b,c,v)=>EN[b]+' '+c+(v?':'+v:'');
+const refZH=(b,c,v)=>showTxt(ZA[b])+' '+c+(v?':'+v:'');
+const vkey=(b,c,v)=>b+'.'+c+'.'+v;
+function pyFor(t){
+  if(t.length===1&&PYFIX[t])return tone(PYFIX[t]);
+  const e=D[t];if(e)return tone(e[0][1]);
+  return [...t].map(c=>D[c]?tone((PYFIX[c]||D[c][0][1])):'').join(' ');
+}
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1700)}
+async function copy(txt){try{await navigator.clipboard.writeText(txt);toast('Copied')}catch(e){toast('Copy is not allowed here')}}
+async function getJSON(url,onp){
+  const r=await fetch(url);if(!r.ok)throw new Error(r.status);
+  if(!onp||!r.body)return r.json();
+  const rd=r.body.getReader();const parts=[];let n=0;
+  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;onp(n)}
+  const buf=new Uint8Array(n);let o=0;for(const p of parts){buf.set(p,o);o+=p.length}
+  return JSON.parse(new TextDecoder().decode(buf));
+}
+function book(b){
+  if(!cache.has(b))cache.set(b,getJSON('/books/'+(b+1)+'.json').then(d=>(loaded[b]=d,d)).catch(e=>{cache.delete(b);throw e}));
+  return cache.get(b);
+}
+const verseOf=(b,c,v)=>{const d=loaded[b];return d&&d.c[c-1]&&d.c[c-1].find(x=>x[0]===v)};
+const plainZh=vs=>vs[1].replace(/\|/g,'');
+function applyClasses(){
+  document.body.classList.toggle('simp',S.script==='s');
+  document.body.classList.toggle('py',S.py);
+  document.documentElement.style.setProperty('--fs',S.fs+'px');
+  document.documentElement.lang=S.script==='s'?'zh-Hans':'zh-Hant';
+}
+function save(){store.set('set',S)}
+
+function verseHTML(b,c,v,opt={}){
+  const toks=v[1].split('|'),k=vkey(b,c,v[0]);
+  const body=toks.map((t,ti)=>{
+    if(!isHan(t))return esc(showTxt(t));
+    const s=esc(show(t)),cls='w'+(saved[t]?' sv':'');
+    const inner=S.py?'<ruby>'+s+'<rt>'+esc(pyFor(t))+'</rt></ruby>':s;
+    return '<span class="'+cls+'" data-t="'+b+'.'+c+'.'+v[0]+'.'+ti+'" tabindex="0" role="button">'+inner+'</span>';
+  }).join('');
+  if(opt.bare)return body;
+  const hl=HL[k]?' c'+HL[k].c:'';
+  const marks=(BM[k]?'<span class="mk">'+I.bm+'</span>':'')+(NT[k]?'<span class="mk">'+I.note+'</span>':'');
+  return '<p class="v'+hl+'" data-v="'+v[0]+'"><sup role="button" tabindex="0" aria-label="Verse '+v[0]+' options" data-vk="'+k+'">'+v[0]+'</sup>'+marks+body+'</p>'+(S.en&&v[2]?'<p class="en">'+esc(v[2])+'</p>':'');
+}
+
+/* top bar hides while reading */
+let lastY=0;
+addEventListener('scroll',()=>{
+  const y=scrollY,top=$('top');
+  top.classList.toggle('lined',y>8);
+  if(tab==='read'&&!audio){if(y>lastY+6&&y>120)top.classList.add('hide');else if(y<lastY-6)top.classList.remove('hide')}
+  else top.classList.remove('hide');
+  lastY=y;
+},{passive:true});
+
+/* tabs */
+function setTab(t,noHash,noLoad){
+  if(tab==='read'&&t!=='read')readY=scrollY;
+  const changed=tab!==t;tab=t;stopAudio();closeSheet();
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
+  for(const [id,n] of [['vToday','today'],['vRead','read'],['vSearch','search'],['vSaved','saved']]){const el=$(id);el.hidden=n!==t;if(n===t&&changed){el.classList.remove('enter');void el.offsetWidth;el.classList.add('enter')}}
+  $('pick').hidden=t!=='read';$('listen').hidden=t!=='read';$('hdT').hidden=t==='read';
+  $('hdT').textContent={today:'',search:'Search',saved:'Saved'}[t]||'';
+  $('top').classList.remove('hide');
+  if(!noHash){const h=t==='read'?'#'+slug(S.b)+'-'+S.c:'#'+t;if(location.hash!==h)history.replaceState(null,'',h)}
+  if(t==='today')drawToday();
+  if(t==='saved')drawSaved();
+  if(t==='search'&&!$('sq').value)drawSearchHome();
+  if(t==='read'&&!noLoad){if(!cur||cur.b!==S.b||cur.c!==S.c)go(S.b,S.c);else{render();scrollTo(0,readY)}}
+  else if(t!=='read')scrollTo(0,0);
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{if(b.dataset.tab===tab){scrollTo({top:0,behavior:'smooth'});return}setTab(b.dataset.tab)});
+
+/* reader */
+async function go(b,c,verse,dir){
+  b=Math.max(0,Math.min(65,b));c=Math.max(1,Math.min(BOOKS[b][1],c));
+  S.b=b;S.c=c;save();stopAudio();closePanels();
+  if(tab!=='read')setTab('read',true,true);
+  const h='#'+slug(b)+'-'+c;if(location.hash!==h)history.replaceState(null,'',h);
+  $('rzh').textContent=bookName(b)+' '+c;$('ren').textContent=refEN(b,c);
+  closeSheet();
+  if(!loaded[b])$('page').innerHTML='<div class="sk" style="width:30%;height:50px;margin:20px auto 30px"></div>'+'<div class="sk"></div>'.repeat(8);
+  let data;
+  try{data=await book(b)}catch(e){$('page').innerHTML='<p class="empty">Could not load this book. Check your connection and try again.</p>';return}
+  if(S.b!==b||S.c!==c)return;
+  cur={b,c,vs:data.c[c-1]};
+  render();
+  const pg=$('page');pg.style.transform='';pg.style.opacity='';pg.classList.remove('in-l','in-r');
+  if(dir){void pg.offsetWidth;pg.classList.add(dir>0?'in-r':'in-l')}
+  if(verse){const el=document.querySelector('#page [data-v="'+verse+'"]');if(el){el.scrollIntoView({block:'center'});el.classList.add('flash')}}
+  else scrollTo(0,0);
+  $('top').classList.remove('hide');
+}
+function nextOf(b,c,d){c+=d;if(c<1){if(b===0)return null;b--;c=BOOKS[b][1]}else if(c>BOOKS[b][1]){if(b===65)return null;b++;c=1}return [b,c]}
+function render(){
+  if(!cur)return;
+  const {b,c,vs}=cur;
+  let h='';
+  if(!store.get('seen',false))h+='<div class="tip"><span>Tap any word to learn it. Tap a verse number to highlight or add a note. Swipe sideways to change chapter.</span><button class="ib" id="tipX" aria-label="Dismiss tip">'+I.x+'</button></div>';
+  h+='<div class="chead"><div class="zh">'+esc(bookName(b))+'</div><div class="n">'+c+'</div></div>';
+  h+='<div class="zhtxt">'+vs.map(v=>verseHTML(b,c,v)).join('')+'</div>';
+  const nx=nextOf(b,c,1),pv=nextOf(b,c,-1);
+  h+='<div class="endnav">'+(pv?'<button class="prevb" id="bPrev" aria-label="Previous chapter">'+I.back+'</button>':'<span></span>')+(nx?'<button class="next" id="bNext"><span><small>'+(RD[b+'.'+c]?'Next chapter':'Done · next chapter')+'</small><b class="zh">'+esc(bookName(nx[0])+' '+nx[1])+'</b></span>'+I.fwd+'</button>':'<button class="next" id="bNext"><span><b>Finish</b></span>'+I.ok+'</button>')+'</div>';
+  $('page').innerHTML=h;
+  if($('tipX'))$('tipX').onclick=()=>{store.set('seen',true);$('tipX').closest('.tip').remove()};
+  if($('bPrev'))$('bPrev').onclick=()=>step(-1);
+  $('bNext').onclick=()=>{markRead(b,c);if(nx)step(1);else{toast('You finished the Bible!');render()}};
+}
+function markRead(b,c){if(!RD[b+'.'+c]){RD[b+'.'+c]=Date.now();store.set('read',RD)}DAYS[today()]=1;store.set('days',DAYS)}
+function step(d){const n=nextOf(S.b,S.c,d);if(n)go(n[0],n[1],0,d)}
+
+/* swipe between chapters */
+{
+  let sx=0,sy=0,dx=0,on=false,lock=0;
+  const R=$('vRead');
+  R.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;sx=e.touches[0].clientX;sy=e.touches[0].clientY;dx=0;on=true;lock=0},{passive:true});
+  R.addEventListener('touchmove',e=>{
+    if(!on)return;const x=e.touches[0].clientX-sx,y=e.touches[0].clientY-sy;
+    if(!lock){if(Math.abs(x)>12&&Math.abs(x)>Math.abs(y)*1.6)lock=1;else if(Math.abs(y)>10)lock=2}
+    if(lock===1){dx=x;const p=$('page');p.style.transition='none';p.style.transform='translateX('+dx*.45+'px)';p.style.opacity=String(1-Math.min(.5,Math.abs(dx)/600))}
+  },{passive:true});
+  R.addEventListener('touchend',()=>{
+    if(!on)return;on=false;const p=$('page');p.style.transition='';
+    if(lock===1&&Math.abs(dx)>80&&nextOf(S.b,S.c,dx<0?1:-1)){p.style.transform='translateX('+(dx<0?-60:60)+'px)';p.style.opacity='0';buzz();setTimeout(()=>step(dx<0?1:-1),140)}
+    else{p.style.transform='';p.style.opacity=''}
+  });
+}
+
+/* listening */
+let audio=null;
+function playChapter(){
+  if(!('speechSynthesis' in window)){toast('No speech voice on this device');return}
+  if(!cur)return;
+  const vs=cur.vs;let i=0;audio=1;$('listen').classList.add('on');toast('Listening · tap again to stop');
+  const next=()=>{
+    document.querySelectorAll('.v.reading').forEach(e=>e.classList.remove('reading'));
+    if(!audio||i>=vs.length){stopAudio();return}
+    const v=vs[i++];const el=document.querySelector('#page [data-v="'+v[0]+'"]');
+    if(el){el.classList.add('reading');el.scrollIntoView({block:'center',behavior:'smooth'})}
+    try{const u=new SpeechSynthesisUtterance(plainZh(v));u.lang='zh-CN';u.rate=S.rate;u.onend=next;u.onerror=()=>stopAudio();speechSynthesis.speak(u)}catch(e){stopAudio()}
+  };
+  try{speechSynthesis.cancel()}catch(e){}
+  next();
+}
+function stopAudio(){
+  if(!audio)return;audio=null;try{speechSynthesis.cancel()}catch(e){}
+  document.querySelectorAll('.v.reading').forEach(e=>e.classList.remove('reading'));
+  $('listen').classList.remove('on');
+}
+$('listen').onclick=()=>audio?stopAudio():playChapter();
+function say(text){try{const u=new SpeechSynthesisUtterance(text);u.lang='zh-CN';u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+
+/* sheet */
+let sheetStack=[],ctx=null;
+function openSheet(html){
+  const sh=$('sheet');$('shB').innerHTML=html;
+  sh.classList.add('open');$('scrim').classList.add('on');
+}
+function closeSheet(){$('sheet').classList.remove('open');$('scrim').classList.remove('on');sheetStack=[];document.querySelectorAll('.w.on').forEach(e=>e.classList.remove('on'))}
+$('scrim').onclick=closeSheet;
+{
+  let y0=0,dy=0,drag=false;const sh=$('sheet');
+  const start=y=>{y0=y;dy=0;drag=true;sh.classList.add('drag')};
+  const move=y=>{if(!drag)return;dy=Math.max(0,y-y0);sh.style.transform=dy?'translateY('+dy+'px)':''};
+  const end=()=>{if(!drag)return;drag=false;sh.classList.remove('drag');sh.style.transform='';if(dy>90)closeSheet()};
+  $('grab').addEventListener('pointerdown',e=>{start(e.clientY);$('grab').setPointerCapture(e.pointerId)});
+  $('grab').addEventListener('pointermove',e=>move(e.clientY));
+  $('grab').addEventListener('pointerup',end);$('grab').addEventListener('pointercancel',end);
+  sh.addEventListener('touchstart',e=>{if(sh.scrollTop<=0&&!e.target.closest('textarea,input,.grab,input[type=range]'))start(e.touches[0].clientY)},{passive:true});
+  sh.addEventListener('touchmove',e=>{if(drag&&sh.scrollTop<=0)move(e.touches[0].clientY)},{passive:true});
+  sh.addEventListener('touchend',end);
+}
+
+function openWord(t,c){ctx=c;sheetStack=[t];drawWord()}
+function drawWord(){
+  const t=sheetStack[sheetStack.length-1];
+  const es=D[t]||[];
+  const alt=S.script==='s'?t:simpOf(t),disp=show(t);
+  let h='<div class="sh-top">';
+  if(sheetStack.length>1)h+='<button class="ib" id="shBack" aria-label="Back">'+I.back+'</button>';
+  h+='<div class="big">'+esc(disp)+(alt!==disp?'<small>'+(S.script==='s'?'繁 ':'简 ')+esc(alt)+'</small>':'')+'</div>';
+  h+='<button class="ib" id="shSay" aria-label="Pronounce">'+I.spk+'</button>';
+  h+='<button class="btn'+(saved[t]?' pri':'')+'" id="shSave">'+I.bm+(saved[t]?'Saved':'Save')+'</button></div>';
+  if(!es.length)h+='<p class="hint" style="margin-top:12px">Not in the dictionary as one word. Tap the characters below.</p>';
+  h+=es.slice(0,4).map(e=>'<div class="pyb">'+esc(tone(e[1]))+'</div><ol class="defs">'+e[2].split('/').filter(Boolean).slice(0,6).map(d=>'<li>'+esc(d)+'</li>').join('')+'</ol>').join('');
+  if([...t].length>1){
+    h+='<div class="lab">Characters</div><div class="chars">'+[...t].map(ch=>{
+      const e=D[ch];const g=e?(e[0][2].split('/')[0]):'';
+      return '<button data-ch="'+esc(ch)+'"><b>'+esc(show(ch))+'</b><span>'+esc(e?tone(PYFIX[ch]||e[0][1]):'')+'</span><span>'+esc(g.length>26?g.slice(0,24)+'…':g)+'</span></button>';
+    }).join('')+'</div>';
+  }
+  if(ctx)h+='<div class="ctx"><b>'+esc(refEN(ctx.b,ctx.c,ctx.v))+'</b>'+(ctx.en?' · '+esc(ctx.en):'')+'</div>';
+  openSheet(h);$('sheet').scrollTop=0;
+  $('shSave').onclick=()=>toggleSave(t);
+  $('shSay').onclick=()=>say(show(t));
+  if($('shBack'))$('shBack').onclick=()=>{sheetStack.pop();drawWord()};
+  $('shB').querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{sheetStack.push(b.dataset.ch);drawWord()});
+}
+function toggleSave(t){
+  buzz();
+  if(saved[t])delete saved[t];
+  else{const e=D[t];saved[t]={p:e?e[0][1]:'',d:e?e[0][2].split('/').slice(0,3).join('; '):'',r:ctx?[ctx.b,ctx.c,ctx.v]:null,at:Date.now()};toast('Added to your words')}
+  store.set('saved',saved);drawWord();
+  document.querySelectorAll('.w').forEach(el=>{const [b,c,v,ti]=el.dataset.t.split('.').map(Number);const vs=verseOf(b,c,v);if(vs)el.classList.toggle('sv',!!saved[vs[1].split('|')[ti]])});
+}
+
+function openVerse(b,c,v){
+  const vs=verseOf(b,c,v);if(!vs)return;
+  const k=vkey(b,c,v),z=showTxt(plainZh(vs));
+  let h='<div class="sh-top"><div class="sh-t">'+esc(refZH(b,c,v))+' <span style="color:var(--mute);font-weight:500">· '+esc(refEN(b,c,v))+'</span></div><button class="ib" id="vSay" aria-label="Listen">'+I.spk+'</button></div>';
+  h+='<div class="zh vtxt">'+esc(z)+'</div>';
+  if(vs[2])h+='<div class="hint" style="margin:0">'+esc(vs[2])+'</div>';
+  h+='<div class="lab">Highlight</div><div class="sw">'+COLORS.map((col,i)=>'<button class="'+(i?'':'c0 ')+((HL[k]?HL[k].c:0)===i?'on':'')+'" data-c="'+i+'" aria-label="'+CNAMES[i]+'"'+(i?' style="background:'+col+'"':'')+'>'+(i?'':I.x)+'</button>').join('')+'</div>';
+  h+='<div class="row" style="margin-top:18px"><button class="btn'+(BM[k]?' pri':'')+'" id="vBm">'+I.bm+(BM[k]?'Bookmarked':'Bookmark')+'</button><button class="btn" id="vCopy">'+I.copy+'Copy</button></div>';
+  h+='<div class="lab">Note</div><textarea id="vNote" rows="3" placeholder="Your thoughts, or words to remember">'+esc(NT[k]?NT[k].t:'')+'</textarea><div class="row" style="margin-top:10px"><button class="btn pri" id="vNoteSave">Save note</button></div>';
+  openSheet(h);$('sheet').scrollTop=0;
+  const snap={z:plainZh(vs),e:vs[2]||''};
+  $('shB').querySelectorAll('[data-c]').forEach(x=>x.onclick=()=>{buzz();const ci=+x.dataset.c;if(ci)HL[k]=Object.assign({},snap,{c:ci,at:Date.now()});else delete HL[k];store.set('hl',HL);refreshVerse(b,c,v);$('shB').querySelectorAll('[data-c]').forEach(y=>y.classList.toggle('on',+y.dataset.c===ci))});
+  $('vBm').onclick=()=>{buzz();if(BM[k])delete BM[k];else{BM[k]=Object.assign({},snap,{at:Date.now()});toast('Bookmarked')}store.set('bm',BM);refreshVerse(b,c,v);$('vBm').classList.toggle('pri',!!BM[k]);$('vBm').innerHTML=I.bm+(BM[k]?'Bookmarked':'Bookmark')};
+  $('vCopy').onclick=()=>copy(z+'\n'+refZH(b,c,v)+(vs[2]?'\n\n'+vs[2]+'\n'+refEN(b,c,v)+' (WEB)':''));
+  $('vSay').onclick=()=>say(z);
+  $('vNoteSave').onclick=()=>{const t=$('vNote').value.trim();if(t)NT[k]=Object.assign({},snap,{t,at:Date.now()});else delete NT[k];store.set('notes',NT);refreshVerse(b,c,v);toast(t?'Note saved':'Note removed');closeSheet()};
+}
+function refreshVerse(b,c,v){
+  document.querySelectorAll('#page [data-vk="'+vkey(b,c,v)+'"]').forEach(sup=>{
+    const p=sup.closest('.v');const tmp=document.createElement('div');tmp.innerHTML=verseHTML(b,c,verseOf(b,c,v));
+    p.replaceWith(tmp.querySelector('.v'));
+  });
+}
+
+function drawOpts(){
+  const seg=(k,opts)=>'<div class="seg">'+opts.map(([v,l])=>'<button class="'+(S[k]===v?'on':'')+'" data-k="'+k+'" data-v="'+esc(JSON.stringify(v))+'">'+l+'</button>').join('')+'</div>';
+  const sw=(k,l,s)=>'<div class="opt"><span>'+l+'<small>'+s+'</small></span><button class="sw2" data-sw="'+k+'" aria-pressed="'+!!S[k]+'" aria-label="'+l+'"></button></div>';
+  let h='<div class="sh-top"><div class="sh-t">Reading settings</div></div>';
+  h+='<div class="lab">Characters</div>'+seg('script',[['t','繁體 Traditional'],['s','简体 Simplified']]);
+  h+='<div style="margin-top:8px">'+sw('py','Pinyin above words','Helpful when starting out')+sw('en','English under verses','World English Bible')+'</div>';
+  h+='<div class="lab">Text size</div><div class="row"><span class="zh" style="font-size:16px">字</span><input type="range" id="fsr" min="18" max="40" step="1" value="'+S.fs+'" style="flex:1" aria-label="Text size"><span class="zh" style="font-size:28px">字</span></div>';
+  h+='<div class="lab">Listening speed</div>'+seg('rate',[[.6,'Slow'],[.85,'Normal'],[1.05,'Fast']]);
+  h+='<div class="lab">Offline</div><div class="row"><button class="btn" id="dlAll">'+(store.get('offline',false)?'Saved for offline ✓':'Download whole Bible for offline')+'</button></div>';
+  h+='<p class="hint" style="margin-top:22px">Chinese Union Version 和合本 (1919, public domain) · CC-CEDICT dictionary (CC BY-SA 4.0) · World English Bible (public domain). Listening uses your device’s Chinese voice. Highlights, notes and words are kept on this device.</p>';
+  openSheet(h);
+  $('shB').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{S[b.dataset.k]=JSON.parse(b.dataset.v);save();applyClasses();drawOpts();refreshAll()});
+  $('shB').querySelectorAll('[data-sw]').forEach(b=>b.onclick=()=>{S[b.dataset.sw]=!S[b.dataset.sw];b.setAttribute('aria-pressed',S[b.dataset.sw]);save();applyClasses();refreshAll()});
+  $('dlAll').onclick=e=>downloadAll(e.currentTarget);
+  $('fsr').oninput=e=>{S.fs=+e.target.value;applyClasses();save()};
+}
+function refreshAll(){
+  $('rzh').textContent=bookName(S.b)+' '+S.c;
+  if(tab==='read')render();else if(tab==='today')drawToday();else if(tab==='saved')drawSaved();else if(tab==='search'){if(lastQ)runSearch(lastQ,1);else drawSearchHome()}
+}
+$('opts').onclick=drawOpts;
+
+document.addEventListener('click',e=>{
+  const w=e.target.closest('.w');
+  if(w){
+    const [b,c,v,ti]=w.dataset.t.split('.').map(Number);const vs=verseOf(b,c,v);if(!vs)return;
+    document.querySelectorAll('.w.on').forEach(x=>x.classList.remove('on'));w.classList.add('on');
+    openWord(vs[1].split('|')[ti],{b,c,v,en:vs[2]});return;
+  }
+  const s=e.target.closest('[data-vk]');
+  if(s){const [b,c,v]=s.dataset.vk.split('.').map(Number);openVerse(b,c,v)}
+});
+document.addEventListener('keydown',e=>{
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches('.w,[data-vk]')){e.preventDefault();e.target.click();return}
+  if(e.key==='Escape'){if($('sheet').classList.contains('open'))closeSheet();else closePanels();return}
+  if(tab!=='read'||document.querySelector('.panel.open')||/INPUT|TEXTAREA/.test(e.target.tagName))return;
+  if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1);
+});
+
+/* panels */
+function openPanel(id){$(id).classList.add('open');$(id).scrollTop=0}
+function closePanels(){document.querySelectorAll('.panel.open').forEach(o=>o.classList.remove('open'))}
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closePanels);
+let pkT=0,pkOpen=-1;
+function drawPicker(){
+  $('pkSeg').innerHTML=['舊約 Old','新約 New'].map((l,i)=>'<button class="'+(pkT===i?'on':'')+'" data-t="'+i+'">'+l+'</button>').join('');
+  $('pkSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>{pkT=+b.dataset.t;pkOpen=-1;drawPicker();$('pPick').scrollTop=0});
+  const [a,z]=pkT?[39,66]:[0,39];
+  $('pkB').innerHTML=BOOKS.slice(a,z).map((bk,j)=>{const i=a+j,n=bk[1];
+    let row='<li><button class="bk'+(i===S.b?' cur':'')+'" data-b="'+i+'" aria-expanded="'+(pkOpen===i)+'"><span class="zh">'+esc(bookName(i))+'</span><small>'+esc(EN[i])+'</small></button>';
+    if(pkOpen===i)row+='<div class="cg">'+Array.from({length:n},(_,k)=>'<button data-c="'+(k+1)+'" class="'+(i===S.b&&k+1===S.c?'cur':RD[i+'.'+(k+1)]?'rd2':'')+'">'+(k+1)+'</button>').join('')+'</div>';
+    return row+'</li>'}).join('');
+  $('pkB').querySelectorAll('[data-b]').forEach(x=>x.onclick=()=>{const i=+x.dataset.b;if(BOOKS[i][1]===1){go(i,1);return}pkOpen=pkOpen===i?-1:i;drawPicker();if(pkOpen>=0)$('pkB').querySelector('[data-b="'+i+'"]').scrollIntoView({block:'start',behavior:'smooth'})});
+  $('pkB').querySelectorAll('[data-c]').forEach(x=>x.onclick=()=>{const i=+x.closest('li').querySelector('[data-b]').dataset.b;go(i,+x.dataset.c)});
+}
+$('pick').onclick=()=>{pkT=S.b>=39?1:0;pkOpen=S.b;drawPicker();openPanel('pPick');setTimeout(()=>{const c=$('pkB').querySelector('.cur');if(c)c.scrollIntoView({block:'start'})},30)};
+
+/* today */
+function streak(){let n=0;const d=new Date();if(!DAYS[today()])d.setDate(d.getDate()-1);while(DAYS[dstr(d)]){n++;d.setDate(d.getDate()-1)}return n}
+function planProg(p){const days=p.days();const dn=days.map(d=>d.every(([b,c])=>RD[b+'.'+c]));const next=dn.indexOf(false);return {days,dn,done:dn.filter(Boolean).length,total:days.length,next:next<0?days.length:next}}
+async function drawToday(){
+  const hr=new Date().getHours();
+  const g=hr<12?['早安','Good morning']:hr<18?['午安','Good afternoon']:['晚安','Good evening'];
+  const dn=Math.floor(new Date(today()+'T12:00:00').getTime()/864e5);
+  const [b,c,v]=VOTD[dn%VOTD.length];
+  const el=$('vToday');
+  let h='<div class="greet"><span class="zh">'+g[0]+'</span> · '+g[1]+'</div><p>'+esc(new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'}))+'</p>';
+  h+=installCard();
+  h+='<div class="votd"><div class="lab">Verse of the day</div><div id="votdT"><div class="sk"></div><div class="sk" style="width:70%"></div></div></div>';
+  h+='<button class="card" id="tCont"><span class="ico">'+I.book+'</span><span class="t"><b>Continue reading</b><span class="zh">'+esc(bookName(S.b)+' '+S.c)+'</span> <span>· '+esc(refEN(S.b,S.c))+'</span></span>'+I.fwd+'</button>';
+  const nw=Object.keys(saved).length;
+  if(nw)h+='<button class="card" id="tRev"><span class="ico">'+I.cards+'</span><span class="t"><b>Review your words</b><span>'+nw+' word'+(nw===1?'':'s')+' saved</span></span>'+I.fwd+'</button>';
+  const ordered=PLANS.slice().sort((x,y)=>(PL[y.id]?1:0)-(PL[x.id]?1:0));
+  h+='<div class="sec"><h3>Reading plans</h3></div><div class="hs">'+ordered.map(p=>{const pr=planProg(p),act=PL[p.id];return '<button class="pc" data-plan="'+p.id+'"><span class="zh">'+esc(showTxt(p.z))+'</span><b>'+esc(p.n)+'</b><span>'+(act?'Day '+Math.min(pr.next+1,pr.total)+' of '+pr.total:esc(p.d))+'</span>'+(act||pr.done?'<div class="bar2"><i style="width:'+(pr.done/pr.total*100)+'%"></i></div>':'')+'</button>'}).join('')+'</div>';
+  const st=streak();
+  h+='<p class="stat">'+(st?st+'-day reading streak · ':'')+Object.keys(RD).length+' chapters read</p>';
+  el.innerHTML=h;
+  bindInstall();
+  $('tCont').onclick=()=>setTab('read');
+  if($('tRev'))$('tRev').onclick=()=>{savedSeg='words';quiz=startQuiz();setTab('saved')};
+  el.querySelectorAll('[data-plan]').forEach(x=>x.onclick=()=>openPlan(x.dataset.plan));
+  try{await book(b)}catch(e){$('votdT').textContent='Could not load today’s verse.';return}
+  if(tab!=='today'||!$('votdT'))return;
+  const vs=verseOf(b,c,v);
+  $('votdT').innerHTML='<div class="zhtxt">'+verseHTML(b,c,vs,{bare:true})+'</div><p class="en">'+esc(vs[2])+'</p><div class="row"><span class="rf">'+esc(refZH(b,c,v)+' · '+refEN(b,c,v))+'</span><button class="btn pri" id="vdGo">Read chapter</button><button class="btn" data-vk="'+vkey(b,c,v)+'">'+I.bm+'Save verse</button></div>';
+  $('vdGo').onclick=()=>go(b,c,v);
+}
+
+let curPlan=null;
+function openPlan(id){curPlan=id;drawPlan();openPanel('pPlan')}
+function drawPlan(){
+  const p=PLANS.find(x=>x.id===curPlan),pr=planProg(p),act=PL[p.id];
+  $('plT').textContent=p.n;
+  let h='<div class="zh" style="font-size:34px;color:var(--gink);font-weight:600;margin-top:6px">'+esc(showTxt(p.z))+'</div><p class="hint">'+esc(p.d)+'</p>';
+  h+='<div class="bar2" style="height:8px"><i style="width:'+(pr.done/pr.total*100)+'%"></i></div><p class="hint" style="margin-top:8px">'+pr.done+' of '+pr.total+' days done</p>';
+  h+='<div class="row" style="margin-bottom:12px">'+(act?(pr.next<pr.total?'<button class="btn pri" id="plGo">Read day '+(pr.next+1)+'</button>':'<b>Plan complete · 好極了!</b>')+'<button class="btn" id="plStop">Leave plan</button>':'<button class="btn pri" id="plStart">Start plan</button>')+'</div>';
+  h+='<ul class="days">'+pr.days.map((d,i)=>'<li><button class="chk'+(pr.dn[i]?' on':'')+'" data-day="'+i+'" aria-label="Day '+(i+1)+(pr.dn[i]?' done':' not done')+'">'+(pr.dn[i]?I.ok:'')+'</button><button class="d" data-read="'+i+'"><b>Day '+(i+1)+'</b> · <span class="zh">'+esc(d.map(([b,c])=>bookName(b)+' '+c).join(', '))+'</span></button></li>').join('')+'</ul>';
+  $('plB').innerHTML=h;
+  const goDay=i=>{const d=pr.days[i];const f=d.find(([b,c])=>!RD[b+'.'+c])||d[0];go(f[0],f[1])};
+  const upd=()=>{drawPlan();if(tab==='today')drawToday()};
+  if($('plStart'))$('plStart').onclick=()=>{PL[p.id]={start:Date.now()};store.set('plans',PL);buzz();upd()};
+  if($('plStop'))$('plStop').onclick=()=>{delete PL[p.id];store.set('plans',PL);upd()};
+  if($('plGo'))$('plGo').onclick=()=>goDay(pr.next);
+  $('plB').querySelectorAll('[data-day]').forEach(x=>x.onclick=()=>{buzz();const i=+x.dataset.day,on=pr.dn[i];pr.days[i].forEach(([b,c])=>{if(on)delete RD[b+'.'+c];else RD[b+'.'+c]=Date.now()});if(!on){DAYS[today()]=1;store.set('days',DAYS)}store.set('read',RD);upd()});
+  $('plB').querySelectorAll('[data-read]').forEach(x=>x.onclick=()=>goDay(+x.dataset.read));
+}
+
+/* search */
+let scope='all',lastQ='',allLoaded=null,shown=40;
+function drawSearchHome(){
+  lastQ='';
+  let h='<div class="lab">Try a word</div><div class="chips">'+SUGG.map(([z,e])=>'<button data-q="'+esc(z)+'"><span class="zh">'+esc(showTxt(z))+'</span>&nbsp;<span style="color:var(--mute);font-size:14px">'+e+'</span></button>').join('')+'</div>';
+  if(RECENT.length)h+='<div class="lab">Recent</div><div class="chips">'+RECENT.map(q=>'<button data-q="'+esc(q)+'">'+esc(q)+'</button>').join('')+'</div>';
+  h+='<p class="hint" style="margin-top:22px">Search in Chinese or English, or type a reference like John 3:16, 約 3:16 or Psalm 23.</p>';
+  $('sOut').innerHTML=h;
+  $('sOut').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{$('sq').value=b.dataset.q;shown=40;runSearch(b.dataset.q)});
+}
+function loadAll(onp){
+  if(!allLoaded){let n=0;allLoaded=Promise.all(BOOKS.map((_,b)=>book(b).then(d=>{onp&&onp(++n);return d}))).catch(e=>{allLoaded=null;throw e})}
+  return allLoaded;
+}
+function parseRef(q){
+  const m=q.trim().match(/^([1-3]?\s*[^\d:：]+?)\s*(\d+)(?:\s*[:：.\s]\s*(\d+))?$/);if(!m)return null;
+  const nm=m[1].trim().toLowerCase().replace(/\s+/g,' ');
+  let b=ZA.indexOf(nm);if(b<0)b=ZA.findIndex(z=>chS(z)===nm);
+  if(b<0)b=BOOKS.findIndex(bk=>bk[0]===nm||chS(bk[0])===nm);
+  if(b<0&&ALIAS[nm]!==undefined)b=ALIAS[nm];
+  if(b<0&&/^[1-3]?\s?[a-z]{2,}/.test(nm)){const n2=nm.replace(/^([1-3])\s?/,'$1 ');b=EN.findIndex(e=>e.toLowerCase().startsWith(n2))}
+  if(b<0)return null;
+  const c=+m[2];if(c<1||c>BOOKS[b][1])return null;
+  return [b,c,m[3]?+m[3]:0];
+}
+let ready=false;
+async function runSearch(q,keepY){
+  q=q.trim();if(!q){drawSearchHome();return}
+  lastQ=q;const out=$('sOut');
+  RECENT=[q,...RECENT.filter(x=>x!==q)].slice(0,6);store.set('recent',RECENT);
+  const ref=parseRef(q);
+  const top=ref?'<button class="jump" id="sJump"><span>Go to <span class="zh">'+esc(refZH(...ref))+'</span> · '+esc(refEN(...ref))+'</span>'+I.fwd+'</button>':'';
+  const bindJump=()=>{if($('sJump'))$('sJump').onclick=()=>go(ref[0],ref[1],ref[2])};
+  if(!ready){out.innerHTML=top+'<p class="hint" style="text-align:center;margin-top:24px">Getting the whole Bible ready…</p><div class="prog" style="margin:0 auto"><i id="sbar"></i></div>';bindJump()}
+  try{await loadAll(n=>{const b=$('sbar');if(b)b.style.width=(n/66*100)+'%'});ready=true}catch(e){out.innerHTML=top+'<p class="empty">Could not load the Bible for search. Try again.</p>';bindJump();return}
+  if(q!==lastQ)return;
+  const han=isHan(q),qs=han?chS(q.replace(/\s+/g,'')):'',terms=han?[]:q.toLowerCase().split(/\s+/).filter(Boolean);
+  const [a,z]=scope==='ot'?[0,39]:scope==='nt'?[39,66]:[0,66];
+  const hits=[];
+  for(let b=a;b<z;b++)loaded[b].c.forEach((ch,ci)=>ch.forEach(v=>{
+    if(han?chS(plainZh(v)).includes(qs):terms.every(t=>(v[2]||'').toLowerCase().includes(t)))hits.push([b,ci+1,v]);
+  }));
+  if(ref&&!hits.length){out.innerHTML=top;bindJump();return}
+  let h=top+'<div class="row" style="justify-content:space-between;margin-bottom:6px"><span class="hint" style="margin:0">'+hits.length.toLocaleString()+' verse'+(hits.length===1?'':'s')+'</span><div class="seg">'+[['all','All'],['ot','Old'],['nt','New']].map(([k,l])=>'<button class="'+(scope===k?'on':'')+'" data-s="'+k+'">'+l+'</button>').join('')+'</div></div>';
+  const mkZ=t=>{const disp=showTxt(t);if(!han)return esc(disp);const s=chS(t);let o='',i=0,j;while((j=s.indexOf(qs,i))>=0){o+=esc(disp.slice(i,j))+'<mark>'+esc(disp.slice(j,j+qs.length))+'</mark>';i=j+qs.length}return o+esc(disp.slice(i))};
+  const re=terms.length?new RegExp('('+terms.map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','gi'):null;
+  const mkE=t=>re?esc(t).replace(re,'<mark>$1</mark>'):esc(t);
+  h+='<ul class="res">'+hits.slice(0,shown).map(([b,c,v])=>'<li><button data-go="'+b+'.'+c+'.'+v[0]+'"><div class="rf"><span class="zh">'+esc(refZH(b,c,v[0]))+'</span> · '+esc(refEN(b,c,v[0]))+'</div><div class="z">'+mkZ(plainZh(v))+'</div>'+(v[2]&&(!han||S.en)?'<div class="e">'+mkE(v[2])+'</div>':'')+'</button></li>').join('')+'</ul>';
+  if(hits.length>shown)h+='<div class="row" style="justify-content:center;margin-top:16px"><button class="btn" id="sMore">Show more</button></div>';
+  if(!hits.length)h+='<p class="empty">Nothing found. Try a shorter word'+(han?'':', or search in Chinese')+'.</p>';
+  const y=scrollY;out.innerHTML=h;bindJump();if(keepY)scrollTo(0,y);
+  out.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{scope=b.dataset.s;shown=40;runSearch(q)});
+  out.querySelectorAll('[data-go]').forEach(x=>x.onclick=()=>{const [b,c,v]=x.dataset.go.split('.').map(Number);go(b,c,v)});
+  if($('sMore'))$('sMore').onclick=()=>{shown+=80;runSearch(q,1)};
+}
+$('sForm').onsubmit=e=>{e.preventDefault();shown=40;$('sq').blur();runSearch($('sq').value)};
+$('sq').addEventListener('input',()=>{if(!$('sq').value)drawSearchHome()});
+
+/* saved */
+let savedSeg='words',quiz=null;
+function startQuiz(){return {q:Object.keys(saved).sort(()=>Math.random()-.5),i:0,show:false,ok:0}}
+function drawSaved(){
+  const el=$('vSaved');
+  const segs=[['words','Words'],['hl','Highlights'],['bm','Bookmarks'],['notes','Notes']];
+  el.innerHTML='<div class="seg" style="margin-bottom:18px">'+segs.map(([k,l])=>'<button class="'+(savedSeg===k?'on':'')+'" data-seg="'+k+'">'+l+'</button>').join('')+'</div><div id="svB"></div>';
+  el.querySelectorAll('[data-seg]').forEach(b=>b.onclick=()=>{savedSeg=b.dataset.seg;quiz=null;drawSaved()});
+  if(savedSeg==='words')return quiz?drawQuiz():drawWords();
+  const map={hl:HL,bm:BM,notes:NT}[savedSeg],ks=Object.keys(map).sort((a,b)=>map[b].at-map[a].at);
+  const empty={hl:'Tap a verse number while reading and pick a colour.',bm:'Tap a verse number while reading and press Bookmark.',notes:'Tap a verse number while reading to write a note.'}[savedSeg];
+  $('svB').innerHTML=ks.length?'<ul class="vl">'+ks.map(k=>{const [b,c,v]=k.split('.').map(Number),it=map[k];return '<li>'+(savedSeg==='hl'?'<span class="dot" style="background:'+COLORS[it.c]+'"></span>':'')+'<button class="open" data-go="'+k+'"><div class="rf"><span class="zh">'+esc(refZH(b,c,v))+'</span> · '+esc(refEN(b,c,v))+'</div><div class="m">'+(it.t?'<div style="color:var(--ink);font-size:15px;margin:2px 0;font-weight:500">'+esc(it.t)+'</div>':'')+'<div class="z">'+esc(showTxt(it.z||''))+'</div></div></button><button class="ib" data-del="'+k+'" aria-label="Remove">'+I.x+'</button></li>'}).join('')+'</ul>':'<p class="empty">'+empty+'</p>';
+  $('svB').querySelectorAll('[data-go]').forEach(x=>x.onclick=()=>{const [b,c,v]=x.dataset.go.split('.').map(Number);go(b,c,v)});
+  $('svB').querySelectorAll('[data-del]').forEach(x=>x.onclick=()=>{delete map[x.dataset.del];store.set(savedSeg,map);drawSaved()});
+}
+function drawWords(){
+  const ks=Object.keys(saved).sort((a,b)=>saved[b].at-saved[a].at);
+  let h=ks.length?'<div class="row" style="margin-bottom:14px"><button class="btn pri" id="vqStart">'+I.cards+'Practise flashcards</button><button class="btn" id="vCopy">'+I.copy+'Copy</button></div>':'<p class="empty">Words you save while reading appear here.</p>';
+  h+='<ul class="vl">'+ks.map(k=>{const w=saved[k];const r=w.r;return '<li><span class="zw">'+esc(show(k))+'</span><div class="m"><b style="color:var(--gink)">'+esc(tone(w.p))+'</b><div>'+esc(w.d)+'</div>'+(r?'<button class="rf" style="min-height:30px;padding:0" data-go="'+r.join('.')+'">'+esc(refEN(r[0],r[1],r[2]))+'</button>':'')+'</div><button class="ib" data-say="'+esc(k)+'" aria-label="Pronounce">'+I.spk+'</button><button class="ib" data-del="'+esc(k)+'" aria-label="Remove">'+I.x+'</button></li>'}).join('')+'</ul>';
+  $('svB').innerHTML=h;
+  $('svB').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{delete saved[b.dataset.del];store.set('saved',saved);drawSaved()});
+  $('svB').querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>say(show(b.dataset.say)));
+  $('svB').querySelectorAll('[data-go]').forEach(a=>a.onclick=()=>{const [b,c,v]=a.dataset.go.split('.').map(Number);go(b,c,v)});
+  if($('vqStart'))$('vqStart').onclick=()=>{quiz=startQuiz();drawSaved()};
+  if($('vCopy'))$('vCopy').onclick=()=>copy(ks.map(k=>show(k)+'\t'+tone(saved[k].p)+'\t'+saved[k].d).join('\n'));
+}
+function drawQuiz(){
+  const q=quiz,B=$('svB');
+  if(!q.q.length){quiz=null;drawWords();return}
+  if(q.i>=q.q.length){B.innerHTML='<div class="fc"><div class="big zh">好!</div><p>You knew '+q.ok+' of '+q.q.length+'</p></div><div class="row" style="justify-content:center"><button class="btn pri" id="vqAgain">Go again</button><button class="btn" id="vqDone">Done</button></div>';$('vqAgain').onclick=()=>{quiz=startQuiz();drawQuiz()};$('vqDone').onclick=()=>{quiz=null;drawSaved()};return}
+  const k=q.q[q.i],w=saved[k]||{p:'',d:''};
+  B.innerHTML='<div class="bar2"><i style="width:'+(q.i/q.q.length*100)+'%"></i></div><div class="fc" id="vqCard"><div class="big">'+esc(show(k))+'</div>'+(q.show?'<div class="pyb">'+esc(tone(w.p))+'</div><div>'+esc(w.d)+'</div>':'<div class="hint" style="margin:0">Tap to reveal</div>')+'</div><div class="row" style="justify-content:center">'+(q.show?'<button class="btn" id="vqNo">Not yet</button><button class="btn pri" id="vqYes">I knew it</button>':'<button class="btn" id="vqSay">'+I.spk+'Hear it</button><button class="btn pri" id="vqShow">Show answer</button>')+'</div><div class="row" style="justify-content:center;margin-top:8px"><button class="btn" style="background:none;color:var(--mute)" id="vqEnd">Stop</button></div>';
+  const rev=()=>{q.show=true;drawQuiz()};
+  $('vqCard').onclick=rev;if($('vqShow'))$('vqShow').onclick=rev;
+  if($('vqYes'))$('vqYes').onclick=()=>{buzz();q.ok++;q.i++;q.show=false;drawQuiz()};
+  if($('vqNo'))$('vqNo').onclick=()=>{q.q.push(k);q.i++;q.show=false;drawQuiz()};
+  if($('vqSay'))$('vqSay').onclick=()=>say(show(k));
+  $('vqEnd').onclick=()=>{quiz=null;drawSaved()};
+}
+
+/* install as an app */
+let deferredPrompt=null;
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;if(tab==='today')drawToday()});
+addEventListener('appinstalled',()=>{deferredPrompt=null;toast('Installed! Open it from your home screen');if(tab==='today')drawToday()});
+function installCard(){
+  if(standalone()||store.get('noInstall',false))return '';
+  if(!deferredPrompt&&!isIOS)return '';
+  return '<div class="install"><img src="/icons/icon-192.png" alt=""><span class="t"><b>Install the app</b><span>Full screen, works offline</span></span><button class="btn pri" id="instGo">Install</button><button class="ib" id="instX" aria-label="Hide">'+I.x+'</button></div>';
+}
+function bindInstall(){
+  if(!$('instGo'))return;
+  $('instX').onclick=()=>{store.set('noInstall',true);drawToday()};
+  $('instGo').onclick=async()=>{
+    if(deferredPrompt){deferredPrompt.prompt();try{await deferredPrompt.userChoice}catch(e){}deferredPrompt=null;drawToday();return}
+    openSheet('<div class="sh-top"><div class="sh-t">Add to your Home Screen</div></div><ol class="steps"><li>Open this page in <b>Safari</b>.</li><li>Tap the <b>Share</b> button (the square with an arrow).</li><li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li><li>Open <b>聖經</b> from your Home Screen. It runs full screen and works offline.</li></ol>');
+  };
+}
+async function downloadAll(btn){
+  btn.disabled=true;const t=btn.textContent;
+  try{await loadAll(n=>{btn.textContent='Downloading… '+Math.round(n/66*100)+'%'});ready=true;store.set('offline',true);btn.textContent='Saved for offline ✓';toast('The whole Bible is on this device')}
+  catch(e){btn.textContent=t;btn.disabled=false;toast('Download failed. Try again online')}
+}
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+
+/* routing */
+function fromHash(){
+  const h=location.hash.slice(1);
+  if(h==='plans'){setTab('today',true);openPlan('john');return true}
+  if(['today','search','saved'].includes(h)){if(tab!==h)setTab(h,true);return true}
+  const m=h.match(/^(.+)-(\d+)$/);if(!m)return false;
+  const i=EN.findIndex((_,j)=>slug(j)===m[1]);if(i<0)return false;
+  if(tab!=='read'||i!==S.b||+m[2]!==S.c||!cur)go(i,+m[2]);return true;
+}
+addEventListener('hashchange',fromHash);
+
+(async()=>{
+  applyClasses();
+  try{
+    const d=await getJSON('/dict.json',n=>{$('pbar').style.width=Math.min(100,n/10100)+'%'});
+    D=d.d;M=d.m;BOOKS=d.books;
+  }catch(e){$('load').innerHTML='<p class="hint">Could not load. Reload the page to try again.</p>';return}
+  if(!fromHash())setTab(store.get('seen',false)?'read':'today');
+  const L=$('load');L.style.opacity='0';setTimeout(()=>L.remove(),400);
+})();
+}
+</script>
+</body>
+</html>
