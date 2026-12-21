@@ -99,7 +99,7 @@ def page(fname, title, body, active=""):
     <div><b>Connect</b><a href="groups.html">Cell groups</a><a href="ministries.html">Ministries</a><a href="events.html">Events</a></div>
     <div><b>Watch</b><a href="watch.html">Live and past sermons</a><a href="chinese.html">华文堂</a><a href="give.html">Online giving (optional)</a></div>
   </div>
-  <div class="fbottom"><a href="{MAP_LINK}" target="_blank" rel="noopener">1 Hamilton Road, Singapore 209175</a><span>6296 5336</span><span>Instagram · Facebook · YouTube</span></div>
+  <div class="fbottom"><a href="{MAP_LINK}" target="_blank" rel="noopener">1 Hamilton Road, Singapore 209175</a><span>6296 5336</span><span class="soc"><a href="https://www.instagram.com/holytrinitychurch.sg/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/holytrinitychurch.org.sg/" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.youtube.com/@anglicanathtcsingapore1347" target="_blank" rel="noopener">YouTube</a></span></div>
 </div></footer>
 <script src="app.js"></script>
 </body></html>"""
@@ -227,14 +227,14 @@ def build():
     # ---------------- WATCH ----------------
     watch = hero_banner("Watch online", "Worship with us, wherever you are", "Our English services stream live every Sunday at 9am and 11am.", "net.jpg") + f'''
 <section class="block"><div class="wrap">
-  <div class="player"><img src="img/vicar.jpg" alt=""><div class="pl"><a class="playbtn big" href="#" aria-label="Play">{icon("play")}</a><b>Sunday Service, Live</b><span>Sundays 9am and 11am</span></div></div>
+  <div class="player"><img src="img/vicar.jpg" alt=""><div class="pl"><a class="playbtn big" href="https://www.youtube.com/@anglicanathtcsingapore1347" target="_blank" rel="noopener" aria-label="Watch on YouTube">{icon("play")}</a><b>Watch live on YouTube</b><span>Sundays 9am and 11am</span></div></div>
 </div></section>
 <section class="block tint" id="past"><div class="wrap">
   <h2 class="c">Past sermons</h2><p class="sub">Catch up on recent messages. Titles and videos {TBC}</p>
   <div class="grid3">
-    <div class="vcard"><div class="vthumb">{icon("play")}</div><b>Sermon title</b><span>Speaker · Date {TBC}</span></div>
-    <div class="vcard"><div class="vthumb">{icon("play")}</div><b>Sermon title</b><span>Speaker · Date {TBC}</span></div>
-    <div class="vcard"><div class="vthumb">{icon("play")}</div><b>Sermon title</b><span>Speaker · Date {TBC}</span></div>
+    <a class="vcard" href="https://www.youtube.com/@anglicanathtcsingapore1347" target="_blank" rel="noopener"><div class="vthumb">{icon("play")}</div><b>Sermon title</b><span>Speaker · Date {TBC}</span></a>
+    <a class="vcard" href="https://www.youtube.com/@anglicanathtcsingapore1347" target="_blank" rel="noopener"><div class="vthumb">{icon("play")}</div><b>Sermon title</b><span>Speaker · Date {TBC}</span></a>
+    <a class="vcard" href="https://www.youtube.com/@anglicanathtcsingapore1347" target="_blank" rel="noopener"><div class="vthumb">{icon("play")}</div><b>Sermon title</b><span>Speaker · Date {TBC}</span></a>
   </div>
 </div></section>'''
     page("watch.html", "Watch online", watch)
@@ -546,6 +546,7 @@ h2.light{color:#fff;max-width:820px;margin:10px auto 0}
 .flogo{height:44px;background:#fff;border-radius:8px;padding:4px 8px;margin-bottom:12px}
 .foot b{display:block;color:#fff;margin-bottom:8px}
 .foot a{display:block;padding:3px 0}
+.soc a{display:inline;padding:0;text-decoration:underline;text-underline-offset:3px}
 .foot a:hover{color:#fff}
 .fbottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.12);margin-top:36px;padding-top:20px}
 

@@ -82,7 +82,7 @@ def page(fname, title, body, active=""):
     <div><b>Connect</b><a href="groups.html">Cell groups</a><a href="serve.html">Serve</a><a href="community.html">Community pastoring</a><a href="learn.html">Christian education</a></div>
     <div><b>Watch</b><a href="watch.html">Live and past sermons</a><a href="give.html">Give</a><a href="chinese.html">中文部</a></div>
   </div>
-  <div class="fbottom"><a href="{MAP_LINK}" target="_blank" rel="noopener">{ADDR}</a><span>6289 7611</span><span>YouTube · Instagram · Facebook · Telegram</span></div>
+  <div class="fbottom"><a href="{MAP_LINK}" target="_blank" rel="noopener">{ADDR}</a><span>6289 7611</span><span class="soc"><a href="https://www.youtube.com/c/ChapeloftheResurrectionSingapore" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/cor.anglican" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/CORAnglican" target="_blank" rel="noopener">Facebook</a> · <a href="https://t.me/coranglican" target="_blank" rel="noopener">Telegram</a></span></div>
 </div></footer>
 <script src="app.js"></script>
 </body></html>"""

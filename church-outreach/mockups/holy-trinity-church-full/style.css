@@ -201,6 +201,7 @@ h2.light{color:#fff;max-width:820px;margin:10px auto 0}
 .flogo{height:44px;background:#fff;border-radius:8px;padding:4px 8px;margin-bottom:12px}
 .foot b{display:block;color:#fff;margin-bottom:8px}
 .foot a{display:block;padding:3px 0}
+.soc a{display:inline;padding:0;text-decoration:underline;text-underline-offset:3px}
 .foot a:hover{color:#fff}
 .fbottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.12);margin-top:36px;padding-top:20px}
 
