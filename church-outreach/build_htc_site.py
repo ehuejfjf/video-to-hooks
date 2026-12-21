@@ -98,11 +98,24 @@ def page(fname, title, body, active=""):
     <div><b>Connect</b><a href="groups.html">Cell groups</a><a href="ministries.html">Ministries</a><a href="events.html">Events</a></div>
     <div><b>Watch</b><a href="watch.html">Live and past sermons</a><a href="give.html">Give</a><a href="chinese.html">华文堂</a></div>
   </div>
-  <div class="fbottom"><span>1 Hamilton Road, Singapore 209175 · 6296 5336</span><span>Instagram · Facebook · YouTube</span></div>
+  <div class="fbottom"><a href="{MAP_LINK}" target="_blank" rel="noopener">1 Hamilton Road, Singapore 209175</a><span>6296 5336</span><span>Instagram · Facebook · YouTube</span></div>
 </div></footer>
 <script src="app.js"></script>
 </body></html>"""
     (OUT / fname).write_text(html)
+
+
+MAPQ = "Holy+Trinity+Church+1+Hamilton+Road+Singapore+209175"
+MAP_EMBED = f"https://maps.google.com/maps?q={MAPQ}&z=16&output=embed"
+MAP_LINK = f"https://www.google.com/maps/search/?api=1&query={MAPQ}"
+DIR_LINK = "https://www.google.com/maps/dir/?api=1&destination=Holy+Trinity+Church+1+Hamilton+Road+Singapore+209175"
+
+
+def mapblock(title="Find us", tint=False):
+    return f'''<section class="block{' tint' if tint else ''}"><div class="wrap">
+  <div class="rowhead"><div><h2>{title}</h2><p class="sub left">1 Hamilton Road, Singapore 209175 · Lavender or Bendemeer MRT</p></div><div class="ctas" style="margin-top:0"><a class="btn" href="{DIR_LINK}" target="_blank" rel="noopener">Get directions</a><a class="btn ghost" href="{MAP_LINK}" target="_blank" rel="noopener">Open in Google Maps</a></div></div>
+  <div class="map"><iframe title="Map to Holy Trinity Church" src="{MAP_EMBED}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+</div></section>'''
 
 
 def hero_banner(kicker, title, sub, img):
@@ -170,7 +183,7 @@ def build():
     <a class="big" href="ministries.html#youth"><img src="img/net.jpg" alt=""><div><b>NET Youth</b><span>Nurture. Empower. Transform.</span></div></a>
   </div>
 </div></section>
-<section class="cta"><div class="wrap"><h2>We'd love to meet you</h2><p>1 Hamilton Road · Sundays 9am &amp; 11am English, 9am 华语</p><a class="btn white" href="plan-a-visit.html">Plan your visit{icon("chev")}</a></div></section>'''
+''' + mapblock("Find us on Hamilton Road", tint=False) + f'''<section class="cta"><div class="wrap"><h2>We'd love to meet you</h2><p>1 Hamilton Road · Sundays 9am &amp; 11am English, 9am 华语</p><a class="btn white" href="plan-a-visit.html">Plan your visit{icon("chev")}</a></div></section>'''
     page("index.html", "Welcome", home)
 
     # ---------------- PLAN A VISIT ----------------
@@ -180,7 +193,7 @@ def build():
   <div class="fact">{icon("pin")}<h3>Where</h3><p>1 Hamilton Road<br>Singapore 209175</p></div>
   <div class="fact">{icon("train")}<h3>By MRT</h3><p>Nearest stations: Lavender and Bendemeer.</p></div>
   <div class="fact">{icon("car")}<h3>By car</h3><p>Public parking along Hamilton Road, Tyrwhitt Road and Horne Road.</p></div>
-</div></section>
+</div></section>''' + mapblock("Getting here", tint=False) + f'''
 <section class="block tint"><div class="wrap">
   <h2 class="c">What to expect</h2>
   <div class="steps">
@@ -207,6 +220,7 @@ def build():
   <div class="roundpic"><img src="img/building.jpg" alt="Holy Trinity Church"></div>
   <div><h2>1 Hamilton Road</h2><p class="sub left">Nearest MRT: Lavender and Bendemeer. Public parking along Hamilton, Tyrwhitt and Horne Road.</p><div class="ctas"><a class="btn" href="plan-a-visit.html">Plan your visit</a><a class="btn ghost" href="contact.html">Contact us</a></div></div>
 </div></section>'''
+    services += mapblock("Find us", tint=False)
     page("services.html", "Service times", services)
 
     # ---------------- WATCH ----------------
@@ -309,6 +323,7 @@ def build():
   <p class="body">崇拜时间：每周日早上9点<br>儿童主日学：每周日早上9点（华文）<br>地址：1 Hamilton Road, Singapore 209175</p>
   <div class="ctas"><a class="btn" href="plan-a-visit.html">计划来访</a><a class="btn ghost" href="contact.html">联络我们</a></div></div>
 </div></section>'''
+    zh += mapblock("地图 Map", tint=True)
     page("chinese.html", "华文堂", zh)
 
     # ---------------- CONTACT ----------------
@@ -323,6 +338,7 @@ def build():
   </div>
   <form class="form" data-form><label>Type of request<select><option>Question for us</option><option>Testimony to share</option><option>Prayer request</option></select></label><label>Your name<input required></label><label>Email or phone<input required></label><label>Message<textarea rows="5" required></textarea></label><button class="btn" type="submit">Send</button><p class="thanks" hidden>Thank you! Your request has been received.</p></form>
 </div></section>'''
+    contact += mapblock("Find us", tint=True)
     page("contact.html", "Contact", contact)
 
 
@@ -520,6 +536,8 @@ h2.light{color:#fff;max-width:820px;margin:10px auto 0}
 .ev p{color:var(--mute)}
 .verse{font-size:26px;line-height:1.4;font-weight:500;color:var(--green);max-width:780px;margin:0 auto}
 
+.map{margin-top:28px;border-radius:20px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/7;background:var(--mist)}
+.map iframe{width:100%;height:100%;border:0;display:block}
 .foot{background:#13261a;color:rgba(255,255,255,.75);padding:56px 0 28px;font-size:14.5px}
 .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}
 .flogo{height:44px;background:#fff;border-radius:8px;padding:4px 8px;margin-bottom:12px}
@@ -552,6 +570,8 @@ h2.light{color:#fff;max-width:820px;margin:10px auto 0}
   h2{font-size:28px}
   .pagehero{height:320px}.pagehero h1{font-size:32px}
   .rowhead .scrollbtns{display:none}
+  .map{aspect-ratio:4/5}
+  .rowhead{flex-direction:column;align-items:flex-start}
   .hscroll{grid-auto-columns:78%}
 }
 """
