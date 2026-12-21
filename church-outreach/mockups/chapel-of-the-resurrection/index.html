@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapel of the Resurrection: homepage concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Raleway:wght@400;500;600;700&display=swap">
+<style>
+/* Simple homepage in COR's own brand: their red logo, charcoal and gold,
+   Playfair Display headings and Raleway text. Few sections, lots of space. */
+:root{
+  --red:#d9273d; --red-deep:#b81f33; --charcoal:#282828; --gold:#c99a22; --sand:#f7f2e8;
+  --ink:#282828; --mute:#6b6560; --line:#e8e1d4; --paper:#ffffff;
+  --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+  --sans:"Raleway",-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);font-size:17px;line-height:1.65}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+.concept{background:var(--sand);color:var(--mute);font-size:12px;text-align:center;padding:6px 12px}
+.btn{display:inline-block;white-space:nowrap;background:var(--red);color:#fff;border-radius:999px;padding:13px 26px;font-weight:700;font-size:15px;letter-spacing:.01em}
+.btn.ghost{background:transparent;box-shadow:inset 0 0 0 1.5px currentColor}
+.label{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+h2{font-family:var(--serif);font-weight:600;font-size:42px;line-height:1.12;color:var(--charcoal)}
+
+header{position:absolute;left:0;right:0;z-index:5;color:#fff}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:92px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:52px;height:52px}
+.brand b{font-family:var(--serif);font-weight:600;font-size:20px;line-height:1.1;display:block}
+.brand small{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+nav{display:flex;align-items:center;gap:30px;font-weight:600;font-size:15px}
+
+.hero{position:relative;min-height:640px;display:flex;align-items:flex-end;color:#fff;background:var(--charcoal);overflow:hidden}
+.hero > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,20,20,.55) 0%,rgba(20,20,20,.25) 40%,rgba(20,20,20,.8) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-top:150px;padding-bottom:72px}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:60px;line-height:1.08;max-width:760px}
+.hero h1 em{color:#f3d58a}
+.hero .times{margin-top:22px;font-weight:600;font-size:17px;letter-spacing:.02em}
+.hero .ctas{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+
+.cs{padding:104px 0;text-align:center}
+.cs .lead{font-size:19px;color:var(--mute);max-width:640px;margin:14px auto 0}
+.cs .three{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:56px}
+.cs .c b{display:block;font-family:var(--serif);font-size:28px;font-weight:600;color:var(--red)}
+.cs .c span{display:block;font-weight:600;margin-top:6px}
+.cs .c p{color:var(--mute);font-size:16px;margin-top:2px}
+.cs .c:before{content:"";display:block;width:36px;height:2px;background:var(--gold);margin:0 auto 18px}
+
+.services{background:var(--sand);padding:104px 0}
+.services .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+.card .pic{border-radius:18px;overflow:hidden;aspect-ratio:4/5}
+.card .pic img{width:100%;height:100%;object-fit:cover}
+.card .when{margin-top:16px;font-weight:700;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+.card h3{font-family:var(--serif);font-weight:600;font-size:24px;margin-top:4px}
+.card p{color:var(--mute);font-size:16px;margin-top:4px}
+
+.visit{padding:104px 0}
+.visit .grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.visit .pic{border-radius:18px;overflow:hidden;aspect-ratio:4/3}
+.visit .pic img{width:100%;height:100%;object-fit:cover}
+.visit dl{display:grid;gap:20px;margin-top:28px}
+.visit dt{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.visit dd{font-size:18px;margin-top:2px}
+.visit .ctas{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.visit .btn.ghost{color:var(--charcoal)}
+
+footer{background:var(--charcoal);color:rgba(255,255,255,.78);padding:48px 0;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer b{color:#fff;font-family:var(--serif);font-weight:600}
+
+@media(max-width:860px){
+  nav a:not(.btn){display:none}
+  .brand b{font-size:17px}.brand img{width:44px;height:44px}
+  .hero{min-height:600px}.hero h1{font-size:40px}
+  .cs,.services,.visit{padding:72px 0}
+  .cs .three,.services .cards,.visit .grid{grid-template-columns:1fr;gap:36px}
+  .card .pic{aspect-ratio:3/2}
+  h2{font-size:32px}
+}
+@media(max-width:480px){.wrap{padding:0 20px} nav .btn{display:none}}
+</style>
+</head>
+<body>
+<div class="concept">Concept homepage prepared for Chapel of the Resurrection. Not the official website. Photos and logo are from the church's current site.</div>
+
+<div style="position:relative">
+<header><div class="wrap">
+  <a class="brand" href="#"><img src="img/logo.png" alt="Chapel of the Resurrection logo"><span><b>Chapel of the Resurrection</b><small>Anglican · Potong Pasir</small></span></a>
+  <nav><a href="#services">Services</a><a href="#">Sermons</a><a href="#visit">Visit</a><a class="btn" href="#visit">Plan your visit</a></nav>
+</div></header>
+
+<section class="hero">
+  <img src="img/hero.jpg" alt="Worship at Chapel of the Resurrection">
+  <div class="wrap">
+    <h1>Not a perfect church, but one <em>touched by Christ's love.</em></h1>
+    <div class="times">Saturdays 4:30pm · Sundays 10am</div>
+    <div class="ctas"><a class="btn" href="#visit">Plan your visit</a><a class="btn ghost" href="#">Watch live</a></div>
+  </div>
+</section>
+</div>
+
+<section class="cs"><div class="wrap">
+  <div class="label">Since 1979</div>
+  <h2 style="margin-top:12px">Three relationships shape our life together.</h2>
+  <p class="lead">From 80 members at St Andrew's Junior College to a family that has planted five churches.</p>
+  <div class="three">
+    <div class="c"><b>Communion</b><span>With God</span><p>We are God's beloved children.</p></div>
+    <div class="c"><b>Common Life</b><span>Together</span><p>We are spiritual friends.</p></div>
+    <div class="c"><b>Commission</b><span>To the world</span><p>We are good neighbours.</p></div>
+  </div>
+</div></section>
+
+<section class="services" id="services"><div class="wrap">
+  <div class="label">Worship with us</div>
+  <h2 style="margin-top:12px">Find a service that fits.</h2>
+  <div class="cards">
+    <a class="card" href="#"><div class="pic"><img src="img/saturday.jpg" alt="Saturday Praise Service"></div><div class="when">Saturday · 4:30pm</div><h3>Saturday Praise Service</h3><p>Families and young adults together. Kids' church runs at the same time.</p></a>
+    <a class="card" href="#"><div class="pic"><img src="img/sunday.jpg" alt="Sunday Worship Service"></div><div class="when">Sunday · 10am</div><h3>Sunday Worship Service</h3><p>Praise, Bible teaching and ministry for every generation.</p></a>
+    <a class="card" href="#"><div class="pic"><img src="img/youth.jpg" alt="Mustard Seed Service"></div><div class="when">Sunday · 10am</div><h3>Mustard Seed Service</h3><p>Our youth service, for ages 13 to 26.</p></a>
+  </div>
+</div></section>
+
+<section class="visit" id="visit"><div class="wrap grid">
+  <div class="pic"><img src="img/building.jpg" alt="St Andrew's Village, Potong Pasir"></div>
+  <div>
+    <div class="label">Plan your visit</div>
+    <h2 style="margin-top:12px">We'd love to welcome you.</h2>
+    <dl>
+      <div><dt>Where</dt><dd>1 Francis Thomas Drive, #02-17, Singapore 359340</dd></div>
+      <div><dt>Getting here</dt><dd>Potong Pasir MRT (NE10). By car, PIE Exit 15.</dd></div>
+      <div><dt>Contact</dt><dd>6289 7611 · cor@cor.org.sg</dd></div>
+    </dl>
+    <div class="ctas"><a class="btn" href="#">Get directions</a><a class="btn ghost" href="#">WhatsApp us</a></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <span><b>Chapel of the Resurrection</b> · Anglican Diocese of Singapore</span>
+  <span>YouTube · Instagram · Facebook · Telegram</span>
+</div></footer>
+</body>
+</html>
