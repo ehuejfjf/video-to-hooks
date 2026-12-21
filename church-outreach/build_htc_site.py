@@ -169,7 +169,7 @@ def build():
 </div></section>
 <section class="block tint"><div class="wrap sermon">
   <div class="thumb"><img src="img/vicar.jpg" alt=""><a class="playbtn" href="watch.html" aria-label="Watch">{icon("play")}</a></div>
-  <div><div class="kicker">Revd Adrian Chong, Acting Vicar</div><h2>Watch the latest sermon</h2><p class="sub left">Every Sunday we're encouraged through the Word of God, with practical teaching we can live out through the week.</p><div class="ctas"><a class="btn" href="watch.html">Watch sermon</a><a class="btn ghost" href="watch.html#past">Past sermons</a></div></div>
+  <div><div class="kicker">Revd Adrian Chong, Acting Vicar</div><h2>Watch the latest sermon</h2><p class="sub left">Join our English services live every Sunday at 9am and 11am, or catch up on past sermons anytime.</p><div class="ctas"><a class="btn" href="watch.html">Watch sermon</a><a class="btn ghost" href="watch.html#past">Past sermons</a></div></div>
 </div></section>
 <section class="block"><div class="wrap">
   <div class="rowhead"><div><h2>Discover more ways to connect</h2><p class="sub left">No matter your age or stage of life, there's a community for you.</p></div><div class="scrollbtns"><button class="arrow small" data-scroll="-1" aria-label="Scroll left">{icon("left")}</button><button class="arrow small" data-scroll="1" aria-label="Scroll right">{icon("chev")}</button></div></div>
@@ -197,9 +197,9 @@ def build():
 <section class="block tint"><div class="wrap">
   <h2 class="c">What to expect</h2>
   <div class="steps">
-    <div><span>1</span><h3>A warm welcome</h3><p>Turn on your hazard lights when you arrive so we know you're new. One of our team will show you where to go.</p></div>
-    <div><span>2</span><h3>Safe care for your kids</h3><p>Our childcare team keeps a safe, clean space. Check your child in and you'll get a card, so only you can check them out. A creche room is available for infants and toddlers.</p></div>
-    <div><span>3</span><h3>Worship and the Word</h3><p>Each Sunday we worship together and hear practical teaching from the Bible that we can apply through the week.</p></div>
+    <div><span>1</span><h3>Getting here</h3><p>Take the MRT to Lavender or Bendemeer, or park along Hamilton Road, Tyrwhitt Road or Horne Road.</p></div>
+    <div><span>2</span><h3>Your children</h3><p>Sunday School runs at 9am in Chinese and 11am in English. A creche room is available for infants and toddlers.</p></div>
+    <div><span>3</span><h3>Worship together</h3><p>Join us at 9am or 11am for our English services, or 9am for our Chinese service.</p></div>
     <div><span>4</span><h3>Stay connected</h3><p>After the service, we'd love to help you find a cell group for your stage of life.</p></div>
   </div>
 </div></section>
