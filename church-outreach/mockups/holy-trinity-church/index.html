@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Holy Trinity Church: homepage concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800;900&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+/* Concept: a confident, modern Anglican homepage. Big type and real photos of the
+   church family, one deep crimson accent, generous white space. Inspired by the
+   clarity of 2819 Church and the "choose your path" row of The Hope. */
+:root{
+  --ink:#141213; --paper:#ffffff; --stone:#f4f1ec; --line:#e4ded6; --mute:#6b645d;
+  --red:#8c1d2c; --red-ink:#6e1522;
+  --display:"Inter Tight","Helvetica Neue",Arial,sans-serif;
+  --body:"Inter",-apple-system,"Segoe UI",Roboto,sans-serif;
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.concept{background:var(--stone);color:var(--mute);font-size:12px;text-align:center;padding:6px 12px}
+.tbc{display:inline-block;font:700 11px var(--body);background:#ffe9a8;color:#6b4e00;padding:1px 7px;border-radius:4px;vertical-align:middle;letter-spacing:.02em;text-transform:none}
+
+/* header */
+header{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:10}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:74px;gap:24px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand b{font:800 19px/1.05 var(--display);letter-spacing:-.01em;display:block}
+.brand small{display:block;font-size:12px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+nav{display:flex;gap:28px;font-size:15px;font-weight:500}
+.pill{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;border-radius:999px;padding:11px 20px;font:600 15px var(--body);border:1.5px solid var(--ink)}
+.pill.red{background:var(--red);border-color:var(--red);color:#fff}
+.pill.light{border-color:#fff;color:#fff}
+
+/* hero */
+.hero{padding:64px 0 56px}
+.hero .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:end}
+.kicker{font:600 13px var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.hero h1{font:900 clamp(56px,8.4vw,118px)/.9 var(--display);letter-spacing:-.035em;margin-top:18px;text-transform:uppercase}
+.hero h1 em{font:italic 400 1.02em/.9 var(--serif);text-transform:none;letter-spacing:-.01em;color:var(--red)}
+.hero p.sub{font-size:20px;max-width:520px;margin-top:22px;color:#3a3532}
+.times{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;font:700 15px var(--display);letter-spacing:.04em;text-transform:uppercase}
+.times span{display:flex;align-items:center;gap:8px}
+.times i{width:7px;height:7px;border-radius:50%;background:var(--red);display:inline-block}
+.hero .ctas{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.collage{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:220px 220px;gap:12px}
+.collage div{overflow:hidden;border-radius:14px}
+.collage img{width:100%;height:100%;object-fit:cover}
+.collage .tall{grid-row:span 2}
+
+/* paths */
+.paths{background:var(--ink);color:#fff}
+.paths .wrap{padding-top:34px;padding-bottom:34px;display:grid;grid-template-columns:220px 1fr;gap:28px;align-items:center}
+.paths h2{font:800 26px/1.1 var(--display);letter-spacing:-.01em}
+.paths .row{display:flex;flex-wrap:wrap;gap:10px}
+.paths a{border:1.5px solid rgba(255,255,255,.35);border-radius:999px;padding:10px 18px;font-weight:600;font-size:15px}
+.paths a:first-child{background:#fff;color:var(--ink);border-color:#fff}
+
+section{padding:96px 0}
+h2.big{font:800 clamp(36px,4.6vw,60px)/1 var(--display);letter-spacing:-.03em}
+h2.big em{font:italic 400 1.05em var(--serif);color:var(--red);letter-spacing:0}
+.lead{font-size:19px;color:#4a443f;max-width:620px;margin-top:16px}
+
+/* vision */
+.vision{text-align:center;background:var(--stone)}
+.vision .wrap{max-width:980px}
+.vision blockquote{font:italic 400 clamp(30px,3.6vw,48px)/1.18 var(--serif);color:var(--ink)}
+.vision cite{display:block;margin-top:22px;font:600 13px var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--red);font-style:normal}
+
+/* welcome */
+.welcome .grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:center}
+.welcome .photo{border-radius:16px;overflow:hidden;aspect-ratio:4/5;background:var(--stone)}
+.welcome .photo img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.welcome .body{font-size:20px;color:#3a3532;margin-top:20px}
+.welcome .zh{font-size:17px;color:var(--mute);margin-top:14px}
+.welcome .sig{margin-top:26px;font:italic 400 26px var(--serif)}
+.welcome .sig small{display:block;font:500 14px var(--body);color:var(--mute);font-style:normal}
+
+/* expect */
+.expect{background:var(--stone)}
+.cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px}
+.card{background:#fff;border-radius:16px;padding:26px;border:1px solid var(--line)}
+.card .n{font:800 13px var(--display);color:var(--red);letter-spacing:.12em}
+.card h3{font:800 22px/1.15 var(--display);margin-top:12px;letter-spacing:-.01em}
+.card p{color:#4a443f;margin-top:8px;font-size:16px}
+
+/* ministries */
+.mins .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px}
+.m{border-radius:16px;overflow:hidden;position:relative;min-height:420px;color:#fff;display:flex;align-items:flex-end}
+.m img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.m:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.78) 100%)}
+.m div{position:relative;z-index:2;padding:22px}
+.m h3{font:800 26px/1.05 var(--display);letter-spacing:-.01em}
+.m p{font-size:15px;opacity:.92;margin-top:6px}
+
+/* watch */
+.watch{background:var(--red);color:#fff}
+.watch .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.watch h2.big em{color:#ffd9de}
+.watch .lead{color:rgba(255,255,255,.88)}
+.watch .ctas{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.watch .pill.white{background:#fff;color:var(--red);border-color:#fff}
+.screen{background:#1c0a0e;border-radius:16px;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;text-align:center;padding:24px}
+.screen .play{width:72px;height:72px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+.screen .play:after{content:"";border-left:22px solid var(--red);border-top:14px solid transparent;border-bottom:14px solid transparent;margin-left:6px}
+.screen b{font:800 20px var(--display)}
+.screen span{opacity:.75;font-size:14px}
+
+/* visit */
+.visit .grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.visit dl{display:grid;gap:18px;margin-top:28px}
+.visit dt{font:600 12px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.visit dd{font-size:18px;margin-top:2px}
+.visit .pic{border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#dfe9f3,#f4f1ec);aspect-ratio:4/3;display:flex;align-items:flex-end;justify-content:center}
+.visit .pic img{width:62%;height:auto}
+
+/* give */
+.give{padding:0 0 96px}
+.give .box{border:1.5px solid var(--ink);border-radius:20px;padding:44px;display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap}
+.give p{color:#4a443f;margin-top:10px;max-width:560px}
+
+footer{background:var(--ink);color:#c9c2bb;padding:64px 0 40px;font-size:15px}
+footer .grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+footer b{color:#fff;display:block;font:800 18px var(--display);margin-bottom:10px}
+footer .big{font:900 clamp(40px,7vw,96px)/.9 var(--display);letter-spacing:-.04em;color:#fff;text-transform:uppercase;margin-top:56px;opacity:.95}
+
+@media(max-width:900px){
+  body{font-size:16px}
+  nav,header .pill{display:none}
+  .hero{padding:36px 0 40px}
+  .hero .grid,.welcome .grid,.watch .grid,.visit .grid,.paths .wrap{grid-template-columns:1fr}
+  .collage{grid-template-rows:160px 160px}
+  .cards4,.mgrid{grid-template-columns:1fr 1fr}
+  .m{min-height:300px}
+  section{padding:64px 0}
+  footer .grid{grid-template-columns:1fr 1fr}
+  .welcome .photo{max-width:360px}
+  .give .box{padding:28px}
+}
+@media(max-width:560px){
+  .wrap{padding:0 18px}
+  .cards4,.mgrid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="concept">Concept homepage prepared for Holy Trinity Church. Not the official website. Photos are from the church's current site. Yellow tags mark details to confirm.</div>
+
+<header><div class="wrap">
+  <a class="brand" href="#"><svg width="26" height="36" viewBox="0 0 24 34" fill="none" stroke="#8c1d2c" stroke-width="2.6" aria-hidden="true"><path d="M12 2v30M4 11h16"/></svg><span><b>Holy Trinity Church</b><small>Anglican · Hamilton Road</small></span></a>
+  <nav><a href="#new">I'm new</a><a href="#ministries">Ministries</a><a href="#watch">Watch</a><a href="#visit">Visit</a><a href="#give">Give</a></nav>
+  <a class="pill red" href="#visit">Plan your visit</a>
+</div></header>
+
+<section class="hero" style="padding-bottom:56px"><div class="wrap grid">
+  <div>
+    <div class="kicker">Welcome home · 欢迎回家</div>
+    <h1>Come<br>as you <em>are.</em></h1>
+    <p class="sub">A caring community of Christ followers on Hamilton Road, walking life's journey together. There's a seat saved for you this Sunday.</p>
+    <div class="times"><span><i></i>Sun 9am &amp; 11am English</span><span><i></i>Sun 9am 华语崇拜</span></div>
+    <div class="ctas"><a class="pill red" href="#visit">Plan your visit</a><a class="pill" href="#watch">Watch live</a></div>
+  </div>
+  <div class="collage">
+    <div class="tall"><img src="img/youth.jpg" alt="Holy Trinity youth gathering"></div>
+    <div><img src="img/youngadults.jpg" alt="Holy Trinity young adults"></div>
+    <div><img src="img/kids.jpg" alt="Holy Trinity children's ministry"></div>
+  </div>
+</div></section>
+
+<div class="paths" id="new"><div class="wrap">
+  <h2>Where would you like to start?</h2>
+  <div class="row">
+    <a href="#expect">I'm new here</a><a href="#visit">English services</a><a href="#visit">华文崇拜</a><a href="#watch">Watch online</a><a href="#ministries">Kids</a><a href="#ministries">NET Youth</a><a href="#ministries">Find a cell group</a>
+  </div>
+</div></div>
+
+<section class="vision"><div class="wrap">
+  <blockquote>&ldquo;To be a caring community of believers in Jesus Christ our Lord and Saviour, fulfilling the Great Commission in the power of the Holy Spirit.&rdquo;</blockquote>
+  <cite>Our vision and mission</cite>
+</div></section>
+
+<section class="welcome"><div class="wrap grid">
+  <div class="photo"><img src="img/vicar.jpg" alt="Revd Adrian Chong, Acting Vicar"></div>
+  <div>
+    <div class="kicker">A word of welcome</div>
+    <h2 class="big" style="margin-top:12px">A spiritual home for the <em>journey.</em></h2>
+    <p class="body">Welcome to Holy Trinity Church. This is the spiritual home of a group of Christ followers who will support each other throughout life's journey. A listening ear and prayer are what we can offer to be connected to you. We welcome you to join us in seeking healing, freedom, joy, and to know Christ.</p>
+    <p class="zh">欢迎来到圣三一堂。这是一群彼此扶持，同走属灵天路的基督追随者属灵的家。</p>
+    <p class="sig">Revd Adrian Chong<small>Acting Vicar</small></p>
+  </div>
+</div></section>
+
+<section class="expect" id="expect"><div class="wrap">
+  <div class="kicker">Your first Sunday</div>
+  <h2 class="big" style="margin-top:12px">What to <em>expect.</em></h2>
+  <p class="lead">Every Sunday we're encouraged through the Word of God, with practical teaching we can live out through the week.</p>
+  <div class="cards4">
+    <div class="card"><div class="n">01</div><h3>Arriving by car</h3><p>Turn on your hazard lights when you arrive so we know you're new. A team member will show you where to park.</p></div>
+    <div class="card"><div class="n">02</div><h3>Your children</h3><p>Our childcare team keeps a safe, clean space. Check your child in and you'll get a card, so only you can check them out.</p></div>
+    <div class="card"><div class="n">03</div><h3>Sunday School</h3><p>Chinese Sunday School at 9am and English Sunday School at 11am, with a creche room for infants and toddlers.</p></div>
+    <div class="card"><div class="n">04</div><h3>Stay connected</h3><p>After the service, we'd love to help you find a cell group for your stage of life.</p></div>
+  </div>
+</div></section>
+
+<section class="mins" id="ministries"><div class="wrap">
+  <div class="head"><div><div class="kicker">Find your people</div><h2 class="big" style="margin-top:12px">A place for <em>every</em> generation.</h2></div><a class="pill" href="#">All ministries</a></div>
+  <div class="mgrid">
+    <a class="m" href="#"><img src="img/kids.jpg" alt=""><div><h3>Children</h3><p>Learning God's Word, Sundays at 9am (Chinese) and 11am (English).</p></div></a>
+    <a class="m" href="#"><img src="img/net.jpg" alt=""><div><h3>NET Youth</h3><p>Nurture. Empower. Transform. A place to surrender all to Jesus and follow Him.</p></div></a>
+    <a class="m" href="#"><img src="img/youngadults.jpg" alt=""><div><h3>Young Adults</h3><p>Grow in faith and friendship through your twenties.</p></div></a>
+    <a class="m" href="#"><img src="img/fellowship.jpg" alt=""><div><h3>Cell Groups</h3><p>For seniors, working adults and young adults, like the early church in Acts 2.</p></div></a>
+  </div>
+</div></section>
+
+<section class="watch" id="watch"><div class="wrap grid">
+  <div>
+    <div class="kicker" style="color:#ffd9de">Join us online</div>
+    <h2 class="big" style="margin-top:12px">Worship with us, <em>wherever</em> you are.</h2>
+    <p class="lead">Our English services stream live every Sunday at 9am and 11am, and past sermons are always here to watch again.</p>
+    <div class="ctas"><a class="pill white" href="#">Watch live</a><a class="pill light" href="#">Past sermons</a></div>
+  </div>
+  <div class="screen"><div class="play"></div><b>Latest sermon</b><span>Title and speaker <span class="tbc">to confirm</span></span></div>
+</div></section>
+
+<section class="visit" id="visit"><div class="wrap grid">
+  <div>
+    <div class="kicker">Plan your visit</div>
+    <h2 class="big" style="margin-top:12px">We'd love to <em>meet</em> you.</h2>
+    <dl>
+      <div><dt>Address</dt><dd>1 Hamilton Road, Singapore 209175</dd></div>
+      <div><dt>Sunday services</dt><dd>English 9am &amp; 11am · Chinese 9am</dd></div>
+      <div><dt>Getting here</dt><dd>Nearest MRT: Lavender or Bendemeer. Public parking along Hamilton Road, Tyrwhitt Road and Horne Road.</dd></div>
+      <div><dt>Church office</dt><dd>6296 5336 · Mon to Fri, 8:30am to 5pm</dd></div>
+    </dl>
+    <div style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap"><a class="pill red" href="#">Get directions</a><a class="pill" href="#">Ask us a question</a></div>
+  </div>
+  <div class="pic"><img src="img/building.jpg" alt="Holy Trinity Church building"></div>
+</div></section>
+
+<section class="give" id="give"><div class="wrap">
+  <div class="box">
+    <div><div class="kicker">Give</div><h2 class="big" style="margin-top:10px;font-size:40px">Partner with us in <em>God's work.</em></h2><p>Give your tithes and offerings online. PayNow and bank details <span class="tbc">to confirm</span></p></div>
+    <a class="pill red" href="#">Ways to give</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="grid">
+    <div><b>Holy Trinity Church</b>1 Hamilton Road<br>Singapore 209175<br>6296 5336</div>
+    <div><b>Sundays</b>English 9am &amp; 11am<br>华语崇拜 9am</div>
+    <div><b>Explore</b>I'm new<br>Ministries<br>Sermons<br>Bulletins</div>
+    <div><b>Follow</b>Instagram<br>Facebook<br>YouTube</div>
+  </div>
+  <div class="big">Holy Trinity</div>
+</div></footer>
+</body>
+</html>
