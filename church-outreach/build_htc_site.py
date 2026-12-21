@@ -115,7 +115,7 @@ DIR_LINK = "https://www.google.com/maps/dir/?api=1&destination=Holy+Trinity+Chur
 def mapblock(title="Find us", tint=False):
     return f'''<section class="block{' tint' if tint else ''}"><div class="wrap">
   <div class="rowhead"><div><h2>{title}</h2><p class="sub left">1 Hamilton Road, Singapore 209175 · Lavender or Bendemeer MRT</p></div><div class="ctas" style="margin-top:0"><a class="btn" href="{DIR_LINK}" target="_blank" rel="noopener">Get directions</a><a class="btn ghost" href="{MAP_LINK}" target="_blank" rel="noopener">Open in Google Maps</a></div></div>
-  <div class="map"><iframe title="Map to Holy Trinity Church" src="{MAP_EMBED}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+  <div class="map"><iframe title="Map to Holy Trinity Church" src="{MAP_EMBED}" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
 </div></section>'''
 
 
@@ -742,11 +742,12 @@ def finalize(html, fname, cfg):
         if "loading=" in tag:
             return tag
         eager = 'class="bg"' in tag or "logo" in tag
-        return tag.replace("<img ", '<img loading="eager" fetchpriority="high" ' if eager else '<img loading="lazy" decoding="async" ', 1)
+        return tag.replace("<img ", '<img fetchpriority="high" ' if eager else '<img ', 1)
     html = _re.sub(r'<section class="pagehero"><img ', '<section class="pagehero"><img class="bg" ', html)
     html = _re.sub(r'(<div class="slide on"><img )', r'\1class="bg" ', html)
     html = _re.sub(r"<img [^>]*>", _img, html)
     html = html.replace('<script src="app.js"></script>', '<script src="app.js" defer></script>')
+    html = html.replace(' target="_blank" rel="noopener"', ' rel="noopener"')
     return html
 
 
@@ -761,20 +762,20 @@ def finish_site(out, cfg, page_fn):
     _sp.run(["convert", str(logo), "-crop", cfg["logo_crop"], "+repage", "-resize", "192x192", "-background", "white", "-gravity", "center", "-extent", "192x192", str(out / "favicon.png")], check=True)
     # WebP: smaller images, same look
     for jpg in list((out / "img").glob("*.jpg")):
-        webp = jpg.with_suffix(".webp")
-        _sp.run(["convert", str(jpg), "-resize", "1400x1400>", "-quality", "74", "-define", "webp:method=6", str(webp)], check=True)
+        webp = jpg.with_suffix(".opt.jpg")
+        _sp.run(["convert", str(jpg), "-resize", "1400x1400>", "-quality", "72", "-interlace", "Plane", "-sampling-factor", "4:2:0", "-strip", str(webp)], check=True)
         if jpg.stem == ("hero" if (out / "img" / "hero.jpg").exists() else "youngadults"):
             _sp.run(["convert", str(jpg), "-resize", "1200x630^", "-gravity", "center", "-extent", "1200x630", "-quality", "80", str(out / "img" / "og.jpg")], check=True)
         else:
             jpg.unlink()
     for p in out.glob("*.html"):
         s = p.read_text()
-        s = _re.sub(r'img/([\w-]+)\.jpg', lambda m: f"img/{m.group(1)}.webp" if m.group(1) != "og" else m.group(0), s)
+        s = _re.sub(r'img/([\w-]+)\.jpg', lambda m: f"img/{m.group(1)}.opt.jpg" if m.group(1) != "og" else m.group(0), s)
         p.write_text(s)
     if (out / "img" / "hero.jpg").exists() and not (out / "img" / "og.jpg").exists():
         pass
     for leftover in (out / "img").glob("*.jpg"):
-        if leftover.name != "og.jpg":
+        if leftover.name != "og.jpg" and not leftover.name.endswith(".opt.jpg"):
             leftover.unlink()
 
 
