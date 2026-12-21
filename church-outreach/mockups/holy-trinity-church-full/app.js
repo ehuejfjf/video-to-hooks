@@ -19,7 +19,7 @@ const PAGES=[
  ['Ministries','ministries.html','children sunday school net youth young adults serve'],
  ['Events','events.html','christmas events calendar'],
  ['About us','about.html','story vision mission vicar team staff anglican'],
- ['Give','give.html','give tithe offering paynow donate'],
+ ['Online giving (optional)','give.html','give tithe offering paynow donate'],
  ['Contact us','contact.html','contact phone email prayer request testimony question'],
 ];
 function render(q){

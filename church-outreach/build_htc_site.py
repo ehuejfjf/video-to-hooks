@@ -39,11 +39,12 @@ def icon(name):
     return f'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{p}</svg>'
 
 
-NAV_TOP = [("give.html", "Give"), ("groups.html", "Groups"), ("ministries.html", "Serve"), ("events.html", "Events"), ("about.html", "About")]
+NAV_TOP = [("services.html", "Services"), ("groups.html", "Groups"), ("ministries.html", "Serve"), ("events.html", "Events"), ("about.html", "About")]
 DRAWER = [
     ("Get started", [("plan-a-visit.html", "Plan a visit"), ("services.html", "Service times"), ("watch.html", "Watch online"), ("chinese.html", "华文堂 Chinese Congregation")]),
     ("Grow", [("groups.html", "Cell groups"), ("ministries.html", "Children, youth and young adults"), ("events.html", "Events")]),
-    ("About", [("about.html", "Our story and vision"), ("about.html#team", "Our team"), ("contact.html", "Contact us"), ("give.html", "Give")]),
+    ("About", [("about.html", "Our story and vision"), ("about.html#team", "Our team"), ("contact.html", "Contact us")]),
+    ("Optional extra", [("give.html", "Online giving (optional)")]),
 ]
 
 
@@ -96,7 +97,7 @@ def page(fname, title, body, active=""):
     <div><img class="flogo" src="img/logo.png" alt="Holy Trinity Church"><p>A caring community of believers in Jesus Christ our Lord and Saviour.</p></div>
     <div><b>Visit</b><a href="plan-a-visit.html">Plan a visit</a><a href="services.html">Service times</a><a href="contact.html">Contact us</a></div>
     <div><b>Connect</b><a href="groups.html">Cell groups</a><a href="ministries.html">Ministries</a><a href="events.html">Events</a></div>
-    <div><b>Watch</b><a href="watch.html">Live and past sermons</a><a href="give.html">Give</a><a href="chinese.html">华文堂</a></div>
+    <div><b>Watch</b><a href="watch.html">Live and past sermons</a><a href="chinese.html">华文堂</a><a href="give.html">Online giving (optional)</a></div>
   </div>
   <div class="fbottom"><a href="{MAP_LINK}" target="_blank" rel="noopener">1 Hamilton Road, Singapore 209175</a><span>6296 5336</span><span>Instagram · Facebook · YouTube</span></div>
 </div></footer>
@@ -306,14 +307,14 @@ def build():
     page("events.html", "Events", events, "events.html")
 
     # ---------------- GIVE ----------------
-    give = hero_banner("Give", "Partner with us in God's work", "Thank you for your generosity. Every gift helps us care for our community and share the love of Christ.", "fellowship.jpg") + f'''
+    give = '<div class="optional"><div class="wrap"><b>Optional page.</b> Holy Trinity doesn\'t have online giving today. If you\'d like it, I can add this page with your PayNow and bank details. If not, it can simply be left out.</div></div>' + hero_banner("Give", "Partner with us in God's work", "Thank you for your generosity. Every gift helps us care for our community and share the love of Christ.", "fellowship.jpg") + f'''
 <section class="block"><div class="wrap grid3">
   <div class="fact">{icon("phone")}<h3>PayNow</h3><p>UEN and reference {TBC}</p></div>
   <div class="fact">{icon("mail")}<h3>Bank transfer</h3><p>Account details {TBC}</p></div>
   <div class="fact">{icon("church")}<h3>In person</h3><p>Give during our Sunday services at 1 Hamilton Road.</p></div>
 </div></section>
 <section class="block tint"><div class="wrap center"><p class="verse">"Each of you should give what you have decided in your heart to give, not reluctantly or under compulsion, for God loves a cheerful giver."</p><p class="sub">2 Corinthians 9:7 (NIV)</p></div></section>'''
-    page("give.html", "Give", give, "give.html")
+    page("give.html", "Online giving (optional)", give)
 
     # ---------------- CHINESE ----------------
     zh = hero_banner("华文堂", "欢迎来到圣三一堂", "华文崇拜：每周日早上9点", "fellowship.jpg") + f'''
@@ -538,6 +539,8 @@ h2.light{color:#fff;max-width:820px;margin:10px auto 0}
 
 .map{margin-top:28px;border-radius:20px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/7;background:var(--mist)}
 .map iframe{width:100%;height:100%;border:0;display:block}
+.optional{background:#fff4d6;color:#5a4300;border-bottom:1px solid #f0dfaa;font-size:14.5px}
+.optional .wrap{padding-top:12px;padding-bottom:12px}
 .foot{background:#13261a;color:rgba(255,255,255,.75);padding:56px 0 28px;font-size:14.5px}
 .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}
 .flogo{height:44px;background:#fff;border-radius:8px;padding:4px 8px;margin-bottom:12px}
@@ -597,7 +600,7 @@ const PAGES=[
  ['Ministries','ministries.html','children sunday school net youth young adults serve'],
  ['Events','events.html','christmas events calendar'],
  ['About us','about.html','story vision mission vicar team staff anglican'],
- ['Give','give.html','give tithe offering paynow donate'],
+ ['Online giving (optional)','give.html','give tithe offering paynow donate'],
  ['Contact us','contact.html','contact phone email prayer request testimony question'],
 ];
 function render(q){

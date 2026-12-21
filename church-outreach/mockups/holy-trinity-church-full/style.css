@@ -194,6 +194,8 @@ h2.light{color:#fff;max-width:820px;margin:10px auto 0}
 
 .map{margin-top:28px;border-radius:20px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/7;background:var(--mist)}
 .map iframe{width:100%;height:100%;border:0;display:block}
+.optional{background:#fff4d6;color:#5a4300;border-bottom:1px solid #f0dfaa;font-size:14.5px}
+.optional .wrap{padding-top:12px;padding-bottom:12px}
 .foot{background:#13261a;color:rgba(255,255,255,.75);padding:56px 0 28px;font-size:14.5px}
 .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}
 .flogo{height:44px;background:#fff;border-radius:8px;padding:4px 8px;margin-bottom:12px}
