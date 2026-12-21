@@ -103,7 +103,7 @@ def page(fname, title, body, active=""):
 </div></footer>
 <script src="app.js"></script>
 </body></html>"""
-    (OUT / fname).write_text(html)
+    (OUT / fname).write_text(finalize(html, fname, HTC_CFG))
 
 
 MAPQ = "Holy+Trinity+Church+1+Hamilton+Road+Singapore+209175"
@@ -129,8 +129,8 @@ def build():
     (OUT / "img").mkdir(parents=True)
     for f in SRC_IMG.iterdir():
         shutil.copy(f, OUT / "img" / f.name)
-    (OUT / "style.css").write_text(CSS)
-    (OUT / "app.js").write_text(JS)
+    (OUT / "style.css").write_text(CSS + CHECKLIST_CSS)
+    (OUT / "app.js").write_text(JS + CHECKLIST_JS)
 
     # ---------------- HOME ----------------
     slides = [
@@ -341,6 +341,7 @@ def build():
 </div></section>'''
     contact += mapblock("Find us", tint=True)
     page("contact.html", "Contact", contact)
+    finish_site(OUT, HTC_CFG, page)
 
 
 CSS = r"""
@@ -633,6 +634,149 @@ document.querySelectorAll('[data-form]').forEach(f=>f.addEventListener('submit',
   e.preventDefault(); f.querySelector('.thanks').hidden=false; f.querySelector('button[type=submit]').disabled=true;
 }));
 """
+
+
+
+# ======================================================================
+# Front-End Checklist pass (frontendchecklist.io): SEO, accessibility and
+# performance fixes applied to every generated page, shared with build_cor_site.
+# ======================================================================
+import re as _re
+import subprocess as _sp
+
+HTC_CFG = {
+    "base": "https://www.holytrinitychurch.org.sg/",
+    "site": "Holy Trinity Church",
+    "logo_crop": "379x379+0+0",
+    "desc": {
+        "index.html": "Holy Trinity Church is an Anglican church at 1 Hamilton Road, Singapore. Join us on Sundays at 9am and 11am (English) and 9am (Chinese).",
+        "plan-a-visit.html": "Planning your first visit to Holy Trinity Church? Service times, directions from Lavender and Bendemeer MRT, parking and Sunday School.",
+        "services.html": "Sunday service times at Holy Trinity Church, Hamilton Road: English at 9am and 11am, Chinese at 9am, with Sunday School for children.",
+        "watch.html": "Watch Holy Trinity Church's English services live every Sunday at 9am and 11am, and catch up on past sermons.",
+        "about.html": "About Holy Trinity Church: our vision, a welcome from our Acting Vicar Revd Adrian Chong, and our staff team.",
+        "groups.html": "Find a cell group at Holy Trinity Church, for seniors, working adults and young adults.",
+        "ministries.html": "Children's Ministry, NET Youth and Young Adults at Holy Trinity Church, Singapore.",
+        "events.html": "Upcoming events at Holy Trinity Church, Hamilton Road, Singapore.",
+        "give.html": "Ways to give to Holy Trinity Church.",
+        "chinese.html": "圣三一堂华文崇拜：每周日早上9点，1 Hamilton Road, Singapore 209175。",
+        "contact.html": "Contact Holy Trinity Church: call 6296 5336, email the church office, or send a question, testimony or prayer request.",
+        "404.html": "Page not found.",
+    },
+    "jsonld": {
+        "@context": "https://schema.org", "@type": "Church", "name": "Holy Trinity Church",
+        "url": "https://www.holytrinitychurch.org.sg/", "telephone": "+65 6296 5336",
+        "address": {"@type": "PostalAddress", "streetAddress": "1 Hamilton Road", "postalCode": "209175", "addressCountry": "SG"},
+        "sameAs": ["https://www.instagram.com/holytrinitychurch.sg/", "https://www.facebook.com/holytrinitychurch.org.sg/", "https://www.youtube.com/@anglicanathtcsingapore1347"],
+    },
+}
+
+CHECKLIST_CSS = r"""
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;font-weight:700}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid #f2b705;outline-offset:3px;border-radius:6px}
+.concept{color:#4a4a4a}
+.right a{padding:12px 2px}
+.dot{width:24px;height:24px;background:none;display:flex;align-items:center;justify-content:center}
+.dot:before{content:"";width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.55)}
+.dot.on{width:34px;background:none}
+.dot.on:before{width:22px;border-radius:6px;background:#fff}
+.dots{gap:2px}
+.cap h2{font-size:34px;line-height:1.1;font-weight:700;letter-spacing:-.02em;color:#fff}
+h2.h3{font-size:17px;letter-spacing:0;color:inherit;margin-top:12px}
+.scard h2.h3,.gcard h2.h3{font-size:19px}
+.ev h2.h3{font-size:18px;margin-top:0}
+.slide[inert]{visibility:hidden}
+@media(max-width:600px){.cap h2{font-size:28px}}
+.foot a{padding:6px 0}
+.exp a,.scard a,.ccard span,.soc a{padding:4px 0;display:inline-flex;min-height:24px;align-items:center}
+.fbottom a,.fbottom span{min-height:24px;display:inline-flex;align-items:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+"""
+
+CHECKLIST_JS = r"""
+// keep hidden carousel slides out of keyboard and screen reader focus
+document.querySelectorAll('[data-carousel]').forEach(c=>{
+  const sync=()=>c.querySelectorAll('.slide').forEach(s=>{ if(s.classList.contains('on')) s.removeAttribute('inert'); else s.setAttribute('inert',''); });
+  new MutationObserver(sync).observe(c,{subtree:true,attributes:true,attributeFilter:['class']}); sync();
+});
+"""
+
+
+def finalize(html, fname, cfg):
+    """Apply checklist fixes to one generated page."""
+    desc = cfg["desc"].get(fname, cfg["desc"]["index.html"])
+    url = cfg["base"] + ("" if fname == "index.html" else fname)
+    title = _re.search(r"<title>(.*?)</title>", html).group(1)
+    head = (f'<meta name="description" content="{desc}">\n<link rel="canonical" href="{url}">\n'
+            f'<meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">'
+            f'<meta property="og:url" content="{url}"><meta property="og:image" content="{cfg["base"]}img/og.jpg"><meta name="twitter:card" content="summary_large_image">\n'
+            '<link rel="icon" type="image/png" sizes="192x192" href="favicon.png"><link rel="apple-touch-icon" href="favicon.png">\n'
+            '<meta name="theme-color" content="#ffffff">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n')
+    if fname == "index.html":
+        import json as _json
+        head += f'<script type="application/ld+json">{_json.dumps(cfg["jsonld"], ensure_ascii=False)}</script>\n'
+    html = html.replace("</title>", "</title>\n" + head, 1)
+    # skip link, landmark for notices, main target
+    html = html.replace("<body>", '<body>\n<a class="skip" href="#main">Skip to content</a>\n<div role="region" aria-label="Site notice">', 1)
+    html = html.replace('<header class="top">', '</div>\n<header class="top">', 1)
+    html = html.replace("<main>", '<main id="main" tabindex="-1">', 1)
+    html = html.replace('<input id="q" type="search"', '<input id="q" type="search" aria-label="Search the site"', 1)
+    # carousel: one H1, hidden slides inert
+    n = 0
+    def _slide(m):
+        nonlocal n
+        n += 1
+        tag = "h1" if n == 1 else "h2"
+        return m.group(1) + ("" if n == 1 else " inert") + m.group(2) + f"<{tag}>" + m.group(3) + f"</{tag}>"
+    html = _re.sub(r'(<div class="slide(?: on)?")(><img [^>]*><div class="cap"><div>)<h1>(.*?)</h1>', _slide, html)
+    # heading order: card titles that come before any H2 become H2s styled as H3s
+    main = html[html.find('<main'):html.find('</main>')]
+    first_h2, first_h3 = main.find('<h2'), main.find('<h3')
+    if first_h3 != -1 and (first_h2 == -1 or first_h3 < first_h2):
+        cut = first_h2 if first_h2 != -1 else len(main)
+        fixed = _re.sub(r"<h3>(.*?)</h3>", r'<h2 class="h3">\1</h2>', main[:cut]) + main[cut:]
+        html = html.replace(main, fixed, 1)
+    # images: lazy-load everything except the first slide, page banners and logos
+    def _img(m):
+        tag = m.group(0)
+        if "loading=" in tag:
+            return tag
+        eager = 'class="bg"' in tag or "logo" in tag
+        return tag.replace("<img ", '<img loading="eager" fetchpriority="high" ' if eager else '<img loading="lazy" decoding="async" ', 1)
+    html = _re.sub(r'<section class="pagehero"><img ', '<section class="pagehero"><img class="bg" ', html)
+    html = _re.sub(r'(<div class="slide on"><img )', r'\1class="bg" ', html)
+    html = _re.sub(r"<img [^>]*>", _img, html)
+    html = html.replace('<script src="app.js"></script>', '<script src="app.js" defer></script>')
+    return html
+
+
+def finish_site(out, cfg, page_fn):
+    """Site-level checklist items: 404 page, robots.txt, sitemap, favicon, WebP images."""
+    page_fn("404.html", "Page not found", '<section class="block center" style="padding:120px 0"><div class="wrap"><h1 style="font-size:44px;color:var(--green)">Page not found</h1><p class="sub">Sorry, we couldn\'t find that page. It may have moved.</p><div class="ctas" style="justify-content:center"><a class="btn" href="index.html">Go to the homepage</a><a class="btn ghost" href="plan-a-visit.html">Plan a visit</a></div></div></section>')
+    pages = sorted(p.name for p in out.glob("*.html") if p.name != "404.html")
+    (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {cfg['base']}sitemap.xml\n")
+    urls = "".join(f"  <url><loc>{cfg['base']}{'' if p == 'index.html' else p}</loc></url>\n" for p in pages)
+    (out / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
+    logo = out / "img" / "logo.png"
+    _sp.run(["convert", str(logo), "-crop", cfg["logo_crop"], "+repage", "-resize", "192x192", "-background", "white", "-gravity", "center", "-extent", "192x192", str(out / "favicon.png")], check=True)
+    # WebP: smaller images, same look
+    for jpg in list((out / "img").glob("*.jpg")):
+        webp = jpg.with_suffix(".webp")
+        _sp.run(["convert", str(jpg), "-resize", "1400x1400>", "-quality", "74", "-define", "webp:method=6", str(webp)], check=True)
+        if jpg.stem == ("hero" if (out / "img" / "hero.jpg").exists() else "youngadults"):
+            _sp.run(["convert", str(jpg), "-resize", "1200x630^", "-gravity", "center", "-extent", "1200x630", "-quality", "80", str(out / "img" / "og.jpg")], check=True)
+        else:
+            jpg.unlink()
+    for p in out.glob("*.html"):
+        s = p.read_text()
+        s = _re.sub(r'img/([\w-]+)\.jpg', lambda m: f"img/{m.group(1)}.webp" if m.group(1) != "og" else m.group(0), s)
+        p.write_text(s)
+    if (out / "img" / "hero.jpg").exists() and not (out / "img" / "og.jpg").exists():
+        pass
+    for leftover in (out / "img").glob("*.jpg"):
+        if leftover.name != "og.jpg":
+            leftover.unlink()
+
 
 if __name__ == "__main__":
     build()

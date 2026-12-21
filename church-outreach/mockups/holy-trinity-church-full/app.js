@@ -50,3 +50,9 @@ document.querySelectorAll('[data-scroll]').forEach(b=>b.addEventListener('click'
 document.querySelectorAll('[data-form]').forEach(f=>f.addEventListener('submit',e=>{
   e.preventDefault(); f.querySelector('.thanks').hidden=false; f.querySelector('button[type=submit]').disabled=true;
 }));
+
+// keep hidden carousel slides out of keyboard and screen reader focus
+document.querySelectorAll('[data-carousel]').forEach(c=>{
+  const sync=()=>c.querySelectorAll('.slide').forEach(s=>{ if(s.classList.contains('on')) s.removeAttribute('inert'); else s.setAttribute('inert',''); });
+  new MutationObserver(sync).observe(c,{subtree:true,attributes:true,attributeFilter:['class']}); sync();
+});

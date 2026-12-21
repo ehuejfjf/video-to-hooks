@@ -30,6 +30,34 @@ DRAWER = [
     ("About", [("about.html", "Our story"), ("about.html#team", "Our team"), ("contact.html", "Contact us")]),
 ]
 
+COR_CFG = {
+    "base": "https://www.cor.org.sg/",
+    "site": "Chapel of the Resurrection",
+    "logo_crop": "400x400+0+0",
+    "desc": {
+        "index.html": "Chapel of the Resurrection is an Anglican church at St Andrew's Village, Potong Pasir. Join us on Saturdays at 4:30pm and Sundays at 10am.",
+        "plan-a-visit.html": "Planning your first visit to Chapel of the Resurrection? Service times, directions from Potong Pasir MRT, buses, parking and Kingdom Kidz.",
+        "services.html": "Services at Chapel of the Resurrection: Saturday Praise Service 4:30pm, Sunday Worship Service 10am, Mustard Seed youth service and Kingdom Kidz.",
+        "watch.html": "Watch Chapel of the Resurrection's services live on YouTube, Saturdays 4:30pm and Sundays 10am.",
+        "about.html": "Our story since 1979, the 3 C's of Communion, Common Life and Commission, and the clergy and pastors of Chapel of the Resurrection.",
+        "groups.html": "Find a cell group at Chapel of the Resurrection, Potong Pasir.",
+        "serve.html": "Serve at Chapel of the Resurrection: welcome, children, prayer, home visitation, missions, music, dance and media ministries.",
+        "community.html": "Community pastoring at Chapel of the Resurrection: being good neighbours in Potong Pasir.",
+        "learn.html": "Christian education at Chapel of the Resurrection, including St Peter's Hall and the Diocesan Certificate of Biblical Studies.",
+        "events.html": "Upcoming events at Chapel of the Resurrection, Potong Pasir.",
+        "give.html": "Ways to give to Chapel of the Resurrection.",
+        "chinese.html": "复活堂中文部，St Andrew's Village, Potong Pasir。",
+        "contact.html": "Contact Chapel of the Resurrection: call or WhatsApp 6289 7611, email cor@cor.org.sg, or send us a message.",
+        "404.html": "Page not found.",
+    },
+    "jsonld": {
+        "@context": "https://schema.org", "@type": "Church", "name": "Chapel of the Resurrection",
+        "url": "https://www.cor.org.sg/", "telephone": "+65 6289 7611", "email": "cor@cor.org.sg",
+        "address": {"@type": "PostalAddress", "streetAddress": "1 Francis Thomas Drive, #02-17", "postalCode": "359340", "addressCountry": "SG"},
+        "sameAs": ["https://www.youtube.com/c/ChapeloftheResurrectionSingapore", "https://www.instagram.com/cor.anglican", "https://www.facebook.com/CORAnglican", "https://t.me/coranglican"],
+    },
+}
+
 
 def page(fname, title, body, active=""):
     top = "".join(f'<a href="{h}" class="{"on" if h == active else ""}">{t}</a>' for h, t in NAV_TOP)
@@ -86,7 +114,7 @@ def page(fname, title, body, active=""):
 </div></footer>
 <script src="app.js"></script>
 </body></html>"""
-    (OUT / fname).write_text(html)
+    (OUT / fname).write_text(base.finalize(html, fname, COR_CFG))
 
 
 def hero(kicker, title, sub, img):
@@ -111,8 +139,8 @@ def build():
     import shutil
     for f in OUT.glob("*.html"):
         f.unlink()
-    (OUT / "style.css").write_text(CSS)
-    (OUT / "app.js").write_text(JS)
+    (OUT / "style.css").write_text(CSS + base.CHECKLIST_CSS + COR_A11Y)
+    (OUT / "app.js").write_text(JS + base.CHECKLIST_JS)
 
     # HOME
     slides = [
@@ -331,6 +359,7 @@ def build():
   {form('<label>Have you visited COR before?<select><option>Yes, I have attended a service</option><option>No, but I would like to visit and get connected</option><option>No, I am still exploring</option></select></label><label>Your name<input required></label><label>Email or phone<input required></label><label>Message<textarea rows="5" required></textarea></label>', "Send", "Thank you! We'll be in touch soon.")}
 </div></section>''' + mapblock("Find us", tint=True)
     page("contact.html", "Contact", contact)
+    base.finish_site(OUT, COR_CFG, page)
 
 
 CSS = base.CSS
@@ -370,6 +399,8 @@ h1,h2,.cap h1,.pagehero h1,.scard .time,.big b,.verse{font-family:var(--serif);f
 .block[id]{scroll-margin-top:70px}
 @media(max-width:960px){.lname{display:none}.threec{grid-template-columns:1fr}}
 """
+
+COR_A11Y = ":focus-visible{outline-color:#c99a22}\n.skip{background:#282828}\n.kicker,.dlabel{color:#866717}\n.pagehero .kicker,.kicker.light{color:#f3d58a}\n.cta p{opacity:1}\n"
 
 JS = base.JS.replace(base.JS[base.JS.index("const PAGES=["):base.JS.index("];", base.JS.index("const PAGES=["))+2], """const PAGES=[
  ['Plan a visit','plan-a-visit.html','first time new parking kids directions mrt bus potong pasir'],

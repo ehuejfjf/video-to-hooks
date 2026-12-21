@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.holytrinitychurch.org.sg/sitemap.xml
