@@ -9,6 +9,9 @@
   btn&&btn.addEventListener('click',function(){setMenu(btn.getAttribute('aria-expanded')!=='true')});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu&&!menu.hidden){setMenu(false);btn.focus();}});
   menu&&menu.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false)});
+  var dock=document.querySelector('.dock'),hero=document.querySelector('.hero,.phead');
+  function dk(){if(!dock)return;var show=window.scrollY>(hero?hero.offsetHeight:300);dock.classList.toggle('show',show);dock.setAttribute('aria-hidden',!show);dock.querySelectorAll('a').forEach(function(a){a.tabIndex=show?0:-1});}
+  window.addEventListener('scroll',dk,{passive:true});dk();
   var chips=document.querySelectorAll('.chip');
   chips.forEach(function(c){c.addEventListener('click',function(){
     var f=c.getAttribute('data-filter');

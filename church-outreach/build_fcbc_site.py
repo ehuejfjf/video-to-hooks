@@ -116,6 +116,7 @@ def page(fname, title, body, active="", dark_header=True):
   </div>
   <div class="fbot"><span>Church office: 12 Tai Seng Street, #04-01A Luxasia Building, Singapore 534118</span><a href="tel:+6564249400">+65 6424 9400</a><a href="mailto:info@fcbc.org.sg">info@fcbc.org.sg</a></div>
 </div></footer>
+<div class="dock" aria-hidden="true"><a class="btn red" href="visit.html" tabindex="-1">Plan a visit</a><a class="btn line" href="watch.html" tabindex="-1">Watch</a></div>
 <script src="app.js" defer></script>
 </body></html>"""
     (OUT / fname).write_text(html)
@@ -209,6 +210,7 @@ def build():
 <section class="forty" aria-labelledby="ft"><div class="wrap fortyin">
   <div class="big40" aria-hidden="true">40</div>
   <div><p class="eyebrow light">1986 – 2026</p><h2 id="ft">Faithful then.<br>Faithful now.</h2><p>This year FCBC celebrated 40 years of God's faithfulness: from a young church in 1986 to a family that serves Singapore and the nations.</p>
+  <div class="stats"><div><b>5</b>congregations</div><div><b>3</b>locations</div><div><b>200+</b>worship volunteers</div><div><b>2014</b>FCBC Sendai planted</div></div>
   <div class="ctas"><a class="btn red" href="https://www.youtube.com/watch?v=oPZT3lWGhOE" rel="noopener">{PLAY}Watch the 40th anniversary service</a><a class="btn ghost" href="about.html">Our story</a></div></div>
 </div></section>
 
@@ -403,8 +405,9 @@ a{color:inherit;text-decoration:none}
 h1,h2,h3{font-family:var(--head);color:var(--ink);line-height:1.02;letter-spacing:-.02em}
 h2{font-size:clamp(34px,4.6vw,60px);font-weight:900}
 h3{font-size:22px;font-weight:800;letter-spacing:-.01em}
-.eyebrow{font-family:var(--body);font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red-ink);margin-bottom:14px}
-.eyebrow.light{color:var(--red-soft)}
+.eyebrow{font-family:var(--body);font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.eyebrow:before{content:"";width:14px;height:13px;flex:none;background:url(img/heart.png) center/contain no-repeat}
+.eyebrow.light{color:#d9d1cf}
 .lead{font-size:clamp(18px,1.6vw,21px);line-height:1.55}
 .sub{color:var(--mute);margin-top:12px;max-width:560px}
 .fine{font-size:15px;color:var(--mute);margin-top:18px}
@@ -419,13 +422,15 @@ h3{font-size:22px;font-weight:800;letter-spacing:-.01em}
 .btn.lg{font-size:17px;padding:18px 28px}
 .btn.sm{font-size:15px;padding:11px 18px;min-height:44px}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.link{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--red-ink);padding:6px 0}
+.link{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--ink);padding:6px 0;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:5px;text-decoration-thickness:2px}
+.link:hover{text-decoration-color:var(--red)}
+.link svg{color:var(--red-ink)}
 .link svg,.ar{width:18px;height:18px;transition:transform .15s}
 .link:hover svg{transform:translateX(3px)}
 a.inline{text-decoration:underline;text-underline-offset:3px;font-weight:600;display:inline-block;padding:3px 0}
 /* bars */
 .concept{background:#000;color:#bdb5b5;font-size:12.5px;text-align:center;padding:6px 16px}
-.notice{background:var(--red-ink);color:#fff;font-size:14.5px;padding:9px 0;text-align:center}
+.notice{background:var(--cream);color:var(--ink);border-bottom:1px solid var(--line);font-size:14.5px;padding:9px 0;text-align:center}
 .notice a{text-decoration:underline;text-underline-offset:3px;font-weight:700;margin-left:6px;display:inline-block;padding:2px 0}
 /* header */
 .hdr{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -465,7 +470,7 @@ section{scroll-margin-top:90px}
 .svc:hover{border-color:var(--red)}
 .svc .day{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 .svc .time{font-family:var(--head);font-weight:900;font-size:44px;color:var(--ink);letter-spacing:-.03em;line-height:1.1}
-.svc b{font-size:20px;color:var(--red-ink);font-family:var(--head);font-weight:800}
+.svc b{font-size:20px;color:var(--ink);font-family:var(--head);font-weight:800}
 .svc .where{font-size:15px;color:var(--mute)}
 .latest{padding:70px 0 100px}
 .lgrid{display:grid;grid-template-columns:1.6fr 1fr;gap:24px}
@@ -479,7 +484,7 @@ section{scroll-margin-top:90px}
 .smeta{display:flex;flex-direction:column;gap:2px}
 .smeta b{font-family:var(--head);font-weight:800;font-size:19px;color:var(--ink);line-height:1.2}
 .smeta span{color:var(--mute);font-size:15px}
-.smeta .tag{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red-ink)}
+.smeta .tag{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
 .scard.big .smeta b{font-size:28px}
 .scard.big .play{width:64px;height:64px;left:20px;bottom:20px}
 .lside .scard{flex-direction:row;align-items:center}
@@ -499,7 +504,7 @@ section{scroll-margin-top:90px}
 .stepgrid{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .stepgrid li{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:28px 24px;display:flex;flex-direction:column;gap:10px}
 .tint .stepgrid li{border-color:transparent}
-.stepgrid .n{font-family:var(--head);font-weight:900;font-size:15px;color:var(--red-ink)}
+.stepgrid .n{font-family:var(--head);font-weight:900;font-size:15px;color:var(--mute)}
 .stepgrid p{color:var(--mute);font-size:16px;flex:1}
 .gens{padding:20px 0 100px}
 .gcards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -515,6 +520,10 @@ section{scroll-margin-top:90px}
 .forty h2{color:#fff}
 .forty p:not(.eyebrow){margin-top:18px;max-width:520px;color:#fff}
 .forty .eyebrow.light{color:#fff}
+.forty .eyebrow:before{filter:brightness(0) invert(1)}
+.stats{display:flex;flex-wrap:wrap;gap:16px 44px;margin-top:30px;padding-top:26px;border-top:1px solid rgba(255,255,255,.35)}
+.stats div{color:#fff;font-size:15px}
+.stats b{display:block;font-family:var(--head);font-weight:900;font-size:40px;line-height:1;letter-spacing:-.03em}
 .forty .btn.red{background:#fff;color:var(--red-ink)}
 .split2{padding:16px 0}
 .s2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -533,7 +542,7 @@ section{scroll-margin-top:90px}
 .phead img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5}
 .phead:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,4,3,.85),rgba(10,4,3,.2))}
 .phead .wrap{position:relative;z-index:2}
-.phead .eyebrow{color:var(--red-soft)}
+.phead .eyebrow{color:#e9e1df}
 .phead h1{color:#fff;font-size:clamp(48px,7vw,96px);font-weight:900;letter-spacing:-.04em;line-height:.95}
 .phead .lead{max-width:640px;margin-top:22px;color:#eee5e3}
 /* content */
@@ -628,6 +637,8 @@ section{scroll-margin-top:90px}
  .fgrid{grid-template-columns:1fr 1fr;gap:28px}.fbrand{grid-column:1/-1}
  .clubs li{flex-direction:column;gap:0}
 }
+.dock{display:none}
+@media(max-width:760px){.dock{display:flex;gap:8px;position:fixed;left:12px;right:12px;bottom:12px;z-index:45;padding:8px;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-radius:999px;box-shadow:0 8px 30px rgba(0,0,0,.18);transform:translateY(140%);transition:transform .25s}.dock.show{transform:none}.dock .btn{flex:1;justify-content:center;min-height:48px;padding:12px}.dock .btn.line{flex:.6}.ftr{padding-bottom:110px}}
 @media(prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto !important}}
 """
 
@@ -642,6 +653,9 @@ JS = r"""
   btn&&btn.addEventListener('click',function(){setMenu(btn.getAttribute('aria-expanded')!=='true')});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu&&!menu.hidden){setMenu(false);btn.focus();}});
   menu&&menu.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false)});
+  var dock=document.querySelector('.dock'),hero=document.querySelector('.hero,.phead');
+  function dk(){if(!dock)return;var show=window.scrollY>(hero?hero.offsetHeight:300);dock.classList.toggle('show',show);dock.setAttribute('aria-hidden',!show);dock.querySelectorAll('a').forEach(function(a){a.tabIndex=show?0:-1});}
+  window.addEventListener('scroll',dk,{passive:true});dk();
   var chips=document.querySelectorAll('.chip');
   chips.forEach(function(c){c.addEventListener('click',function(){
     var f=c.getAttribute('data-filter');
