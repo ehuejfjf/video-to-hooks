@@ -184,9 +184,14 @@ def build():
     ex = "".join(f'<div class="exp">{icon(ic)}<h3>{t}</h3><p>{d}</p><a href="{h}">{l}{icon("chev")}</a></div>' for ic, t, d, h, l in exps)
     cc = "".join(f'<a class="ccard" href="https://elimchurch.org.sg/{slug}/" rel="noopener"><div class="pic wide"><img src="img/{im}" alt=""></div><b>{t}</b><span>{who} · {when}</span></a>' for im, t, who, when, slug in SERMONS[1:])
     home = f'''
-<section class="carousel" data-carousel>{sl}
-  <button class="arrow prev" aria-label="Previous">{icon("left")}</button><button class="arrow next" aria-label="Next">{icon("chev")}</button>
-  <div class="dots">{dots}</div>
+<section class="welcome-hero">
+  <img src="img/welcome.jpg" alt="Sunday worship at Elim Church" class="bg">
+  <svg class="curve" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V0C1130 0 830 18 720 78C610 18 310 0 0 0Z" fill="#fff"/></svg>
+  <div class="wrap">
+    <h1>Welcome to<br>Elim Church</h1>
+    <p>A Spirit-filled people, and a Spirit-filled church, reaching and impacting the spiritually unresolved, here and beyond</p>
+    <a class="square" href="events.html">Explore Our Upcoming Events</a>
+  </div>
 </section>
 <section class="block center"><div class="wrap">
   <h2>Find the right experience for you</h2>
@@ -402,6 +407,17 @@ h1,h2,.cap h1,.cap h2,.pagehero h1,.scard .time,.verse,.four b,.tl b{font-family
 .form .check{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--mute)}
 .form .check input{margin-top:4px;width:18px;height:18px}
 a.inline{text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:4px 0}
+
+.welcome-hero{position:relative;min-height:min(86vh,760px);display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;background:#311f1f;overflow:hidden}
+.welcome-hero > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%}
+.welcome-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(49,31,31,.15) 0%,rgba(49,31,31,.35) 45%,rgba(49,31,31,.92) 100%)}
+.welcome-hero .curve{position:absolute;left:0;top:-1px;width:100%;height:clamp(40px,6vw,90px);z-index:2}
+.welcome-hero .wrap{position:relative;z-index:3;padding-top:140px;padding-bottom:110px;max-width:1180px}
+.welcome-hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(48px,7.4vw,96px);line-height:1;letter-spacing:0;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.welcome-hero p{font-size:clamp(17px,1.7vw,22px);max-width:1000px;margin:22px auto 0;text-shadow:0 1px 12px rgba(0,0,0,.4)}
+.welcome-hero .square{display:inline-block;margin-top:30px;background:#fff;color:#311f1f;padding:18px 40px;letter-spacing:.14em;font-size:15px;font-weight:600}
+.welcome-hero .square:hover{background:#eee8e5}
+@media(max-width:600px){.welcome-hero{min-height:640px}.welcome-hero .wrap{padding-top:110px;padding-bottom:80px}.welcome-hero .square{display:block;padding:18px 20px}}
 @media(max-width:960px){.four{grid-template-columns:1fr 1fr}.tgrid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:600px){.four{grid-template-columns:1fr}.tgrid{grid-template-columns:1fr 1fr}.tl{grid-template-columns:1fr;gap:6px}}
 """
