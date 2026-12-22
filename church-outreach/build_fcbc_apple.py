@@ -47,7 +47,7 @@ HOME = f'''
 
 <section class="times" id="times"><div class="wrap">
   <h2>Pick your service.</h2>
-  <p class="psub">All four meet at Touch Centre, 3 Marine Parade Central. Nearest MRT: Marine Parade.</p>
+  <p class="psub">All four meet at Touch Centre, 3 Marine Parade Central. Nearest MRT: <span class="mrt"><span>TE26</span>Marine Parade</span></p>
   <div class="cards">
     <div class="card"><span class="day">Saturday</span><b>7.30pm</b><h3>English</h3><p>Kids' classes available</p></div>
     <div class="card"><span class="day">Sunday</span><b>10am</b><h3>Bilingual</h3><p>Mandarin and English. Kids' classes available</p></div>
@@ -55,6 +55,12 @@ HOME = f'''
     <div class="card"><span class="day">Saturday</span><b>2.30pm</b><h3>Hokkien</h3><p>For Hokkien speakers</p></div>
   </div>
   <div class="tlinks c">{cta("Plan your visit", "btn red")}{more("visit.html#locations", "Suntec and Bukit Merah times")}</div>
+  <ul class="yes" aria-label="Good to know">
+    <li>Kids' classes run during the 7.30pm and 10am services</li>
+    <li>Services in English, Mandarin, Hokkien and for youth</li>
+    <li>Doors open 20 to 30 minutes before each service</li>
+    <li>A short walk from Marine Parade MRT</li>
+  </ul>
 </div></section>
 
 <section class="tiles" aria-label="More at FCBC">
@@ -88,7 +94,7 @@ HOME = f'''
 
 <section class="final"><div class="wrap">
   <h2>We saved you a seat.</h2>
-  <p class="psub">Saturday 7.30pm or Sunday 10am at Touch Centre, 3 Marine Parade Central.</p>
+  <p class="psub">Saturday 7.30pm or Sunday 10am at Touch Centre, 3 Marine Parade Central. We would love to meet you.</p>
   <div class="tlinks c">{cta("Plan your visit", "btn red")}{more("https://www.google.com/maps/dir/?api=1&destination=" + TC[4], "Get directions", True)}</div>
 </div></section>'''
 
@@ -182,6 +188,22 @@ h2{max-width:none}
 .lead-sec p:not(.psub){margin-top:28px}
 .final{padding:120px 0;text-align:center;background:#fff}
 .needed{font-size:14px}
+/* v4: one feeling (warmth), one idea (the FCBC heart) in three places, tap equivalents */
+.hero{background:#0f0504}
+.eyebrow{display:inline-flex;align-items:center;gap:8px}
+.eyebrow:before,.final h2:before{content:"";display:block;background:url(img/heart.png) center/contain no-repeat}
+.eyebrow:before{width:20px;height:19px}
+.final h2:before{width:40px;height:38px;margin:0 auto 18px}
+.yes{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:40px auto 0;max-width:900px;text-align:left}
+.yes li{position:relative;padding-left:26px;font-size:15px;color:var(--ink)}
+.yes li:before{content:"";position:absolute;left:0;top:3px;width:16px;height:15px;background:url(img/heart.png) center/contain no-repeat}
+.mrt{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;color:var(--ink);font-weight:600}
+.mrt span{background:#9D5B25;color:#fff;font-size:13px;font-weight:700;padding:2px 7px;border-radius:5px;letter-spacing:.02em}
+.more:active,.link:active{opacity:.6}
+.btn:active{transform:scale(.97);box-shadow:none}
+.tile:active img{filter:brightness(.92)}
+.chip:active,.faq summary:active{opacity:.7}
+@media(max-width:760px){.yes{grid-template-columns:1fr;gap:12px;max-width:22em}.yes li{font-size:16px}}
 /* inner pages */
 .phead{padding:72px 0 0;border:0;text-align:center}
 .phin{grid-template-columns:1fr;gap:40px}
