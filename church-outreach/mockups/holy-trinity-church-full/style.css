@@ -253,4 +253,5 @@ h2.h3{font-size:17px;letter-spacing:0;color:inherit;margin-top:12px}
 .foot a{padding:6px 0}
 .exp a,.scard a,.ccard span,.soc a{padding:4px 0;display:inline-flex;min-height:24px;align-items:center}
 .fbottom a,.fbottom span{min-height:24px;display:inline-flex;align-items:center}
+.fbottom .soc{gap:10px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
