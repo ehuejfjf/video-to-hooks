@@ -26,7 +26,7 @@
   <div class="menu-foot"><a class="btn red" href="visit.html">Plan your visit <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><p>Saturday 7.30pm and Sunday 10am<br>Touch Centre, Marine Parade</p></div>
 </div>
 <main id="main"><section class="phead"><div class="wrap phin"><div><h1>Find a cell group near you</h1><p class="lead">A few people who pray, read the Bible and look out for each other. It is where church starts to feel like family.</p></div>
-<img src="img/dscf6981.jpg" alt="" width="1200" height="800" class="phimg" style="object-position:center" fetchpriority="high"></div></section>
+<video class="clip phimg" autoplay muted loop playsinline preload="metadata" aria-hidden="true" poster="vid/prayer.jpg" width="1280" height="720" style="object-position:center"><source src="vid/prayer.mp4" type="video/mp4"></video></div></section>
 <section class="sec"><div class="wrap split2">
   <div><p class="kick">Why cell groups</p><h2>Church is more than Sunday.</h2>
   <p class="body">FCBC has been a cell church since 1988. On the weekend we worship together as one big family. In a cell group you get to know a few people well, and they get to know you.</p>
@@ -63,4 +63,12 @@
 </div></footer>
 <div class="dock" aria-hidden="true"><span class="dtext">Join us this weekend: Sat 7.30pm or Sun 10am at Touch Centre</span><a class="btn red" href="visit.html">Plan your visit <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
 <script src="app.js" defer></script>
-</body></html>
+<script>(function(){var calm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var vs=[].slice.call(document.querySelectorAll('video.clip'));
+vs.forEach(function(v){if(calm){v.removeAttribute('autoplay');v.pause();return;}
+if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(v.dataset.off)return;if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){});}else v.pause();});}).observe(v);}});
+document.querySelectorAll('.vpause').forEach(function(b){var v=b.parentNode.querySelector('video.clip');if(!v)return;
+function lab(){var off=v.paused;b.setAttribute('aria-label',off?'Play background video':'Pause background video');b.innerHTML=off?'&#9654;':'&#10074;&#10074;';}
+if(calm){v.dataset.off=1;}lab();
+b.addEventListener('click',function(){if(v.paused){delete v.dataset.off;v.play();}else{v.dataset.off=1;v.pause();}lab();});
+v.addEventListener('play',lab);v.addEventListener('pause',lab);});})();</script></body></html>

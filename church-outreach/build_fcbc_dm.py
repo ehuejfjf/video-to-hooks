@@ -190,6 +190,12 @@ h1 em,h2 em{font-style:normal;color:var(--red)}
 .nlist.light li{border-top:1px solid var(--line)}.nlist.light li>span{color:#B00E1F}
 .forms{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px}.forms h3{font-size:21px}.forms .acts{margin-top:12px}
 @media(max-width:760px){.forms{grid-template-columns:1fr}}.nlist.light h3{color:var(--ink)}
+.bcard video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+video.clip{background:#111;display:block}
+.hero video.hero-img{filter:brightness(.62) contrast(1.05)}
+.hero{position:relative}
+.vpause{position:absolute;z-index:3;right:16px;top:16px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.45);color:#fff;font-size:14px;cursor:pointer;display:grid;place-items:center}
+.vpause:hover{background:rgba(0,0,0,.7)}
 /* story */
 .split2{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .split2.rev{grid-template-columns:1.1fr .9fr}
@@ -373,16 +379,57 @@ LINKS = [
 ]
 
 
+# Short silent loops in place of some photos. Stock footage (Mixkit, free licence) standing in for FCBC's own clips.
+CLIPS = {
+    "index.html": [("worship-hands.jpg", "worship"), ("dsc_8218.jpg", "kids"), ("dscf0487.jpg", "youth"), ("howtocontribute_0.jpg", "serve")],
+    "cell-groups.html": [("dscf6981.jpg", "prayer")],
+    "visit.html": [("worship-blue.jpg", "mrt")],
+}
+VID_JS = """<script>(function(){var calm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var vs=[].slice.call(document.querySelectorAll('video.clip'));
+vs.forEach(function(v){if(calm){v.removeAttribute('autoplay');v.pause();return;}
+if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(v.dataset.off)return;if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){});}else v.pause();});}).observe(v);}});
+document.querySelectorAll('.vpause').forEach(function(b){var v=b.parentNode.querySelector('video.clip');if(!v)return;
+function lab(){var off=v.paused;b.setAttribute('aria-label',off?'Play background video':'Pause background video');b.innerHTML=off?'&#9654;':'&#10074;&#10074;';}
+if(calm){v.dataset.off=1;}lab();
+b.addEventListener('click',function(){if(v.paused){delete v.dataset.off;v.play();}else{v.dataset.off=1;v.pause();}lab();});
+v.addEventListener('play',lab);v.addEventListener('pause',lab);});})();</script>"""
+
+
+def add_clips(name, t):
+    import re, shutil
+    for pic, clip in CLIPS.get(name, []):
+        mt = re.search(r'<img src="img/' + re.escape(pic) + r'"([^>]*)>', t)
+        if not mt:
+            raise SystemExit(f"{name}: {pic} not found")
+        attrs = mt.group(1)
+        cls = re.search(r'class="([^"]*)"', attrs)
+        sty = re.search(r'style="[^"]*"', attrs)
+        v = (f'<video class="clip {cls.group(1) if cls else ""}" autoplay muted loop playsinline preload="metadata" aria-hidden="true" '
+             f'poster="vid/{clip}.jpg" width="1280" height="720"{(" " + sty.group(0)) if sty else ""}><source src="vid/{clip}.mp4" type="video/mp4"></video>')
+        if cls and "hero-img" in cls.group(1):
+            v += '<button class="vpause" type="button" aria-label="Pause background video">&#10074;&#10074;</button>'
+        t = t[:mt.start()] + v + t[mt.end():]
+    if name in CLIPS:
+        t = t.replace("</body>", VID_JS + "</body>")
+    return t
+
+
 def run():
     m.CSS = m.CSS + DM_CSS
     m.build()
     m.NEEDED.clear()
+    import shutil
+    (m.OUT / "vid").mkdir(exist_ok=True)
+    for c in (m.SRC.parent / "fcbc-clips").iterdir():
+        shutil.copy(c, m.OUT / "vid" / c.name)
     m.page("index.html", "Home", HOME)
     extra_pages()
     for f in m.OUT.glob("*.html"):
         t = f.read_text()
         for x, y in LINKS:
             t = t.replace(x, y)
+        t = add_clips(f.name, t)
         t = t.replace("family=Archivo:wght@700;900&", "family=Archivo:wdth,wght@62..125,700..900&")
         t = t.replace('<div class="dock" aria-hidden="true">', '<div class="dock" aria-hidden="true"><span class="dtext">Join us this weekend: Sat 7.30pm or Sun 10am at Touch Centre</span>')
         if f.name == "next-steps.html":
