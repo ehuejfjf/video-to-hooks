@@ -53,9 +53,9 @@ HOME = f'''
   <div class="shead"><div><p class="kick">For every generation</p><h2>There's a place<br>for you here.</h2></div>
   <p>Come to a weekend service. Bring your kids and your teens. Or worship in Mandarin or Hokkien. Pick where you fit.</p></div>
   <div class="bento">
-    {card("wide", "Weekend services", "First-time guests / English and Bilingual", "Find your seat this weekend.",
+    {card("wide solo", "Weekend services", "First-time guests / English and Bilingual", "Find your seat this weekend.",
           "Saturday 7.30pm in English. Sunday 10am in Mandarin and English. About two hours, with prayer at the end.",
-          cta("Plan your visit", "btn red"), img("hosts-screen.jpg", "Two service hosts on stage at Touch Centre"))}
+          cta("Plan your visit", "btn red"), img("ig-40th-family.jpg", "Hundreds of FCBC members together for the 40th anniversary celebration"))}
     {card("", "GKidz", "Parents / 18 months to 12 years", "Kids learn to love God here.",
           "Classes run while you worship, at the 7.30pm and 10am services.",
           btn("visit.html#gkidz", "See GKidz classes", "btn line-w"), img("dsc_8218.jpg", "Children and leaders at a GKidz event"))}
@@ -69,10 +69,11 @@ HOME = f'''
 </div></section>
 
 <section class="sec tint story"><div class="wrap split2">
-  {img("dsc06954.jpg", "The congregation worshipping at a weekend service", "simg")}
+  {img("ig-baptism-pool.jpg", "A boy is baptised as two FCBC members stand with him in the water", "simg")}
   <div><p class="kick">Our story</p><h2>Faithful then.<br>Faithful now.</h2>
   <p>We could tell you about our 1,600-seat Touch Centre, or the 943 people baptised in a single year. <b>But it has never been about numbers. It has always been about people meeting Jesus.</b></p>
   <p>In 1986, Apostle Lawrence Khong and Rev Dr Nina Khong started FCBC. That same year our volunteers began caring for latchkey kids, and <b>TOUCH Community Services was born.</b></p>
+  <p>And it is still happening. In November, we celebrated with <b>95 friends who joined the FCBC family</b> through baptism or transfer.</p>
   <p>Forty years on, our mission has not changed: <b>To Preach the Gospel, To Build the Church, To Serve the Nations, To Bless Society.</b></p>
   <p>Today Senior Pastor Daniel Khong and Deputy Senior Pastor Serene Tang lead the FCBC family. And there is a seat for you.</p>
   <p>{need("photo of Senior Pastor Daniel Khong and Deputy Senior Pastor Serene Tang")}</p>
@@ -96,7 +97,7 @@ HOME = f'''
   <div><p class="kick">This Christmas at FCBC</p><h2>A Son<br>is given.</h2>
   <p>A sermon series on Isaiah 9:6. Wonderful Counsellor. Mighty God. Everlasting Father. Watch it before you visit, or hear it in person this weekend.</p>
   <div class="acts">{btn("https://www.youtube.com/watch?v=lSddDPRNCd8", "Watch the latest", "btn red", True)}{btn("visit.html", "Plan your visit", "btn line")}</div>
-  <div class="mini">{img("yt_oPZT3lWGhOE.jpg", "", "mthumb") if (m.SRC / "yt_oPZT3lWGhOE.jpg").exists() else ""}<div><p class="kick">40th anniversary</p><b>Our Call: Faithful Then, Faithful Now</b>{ext("https://www.youtube.com/watch?v=oPZT3lWGhOE", "Watch the service", "tlink")}</div></div></div>
+  <div class="mini">{img("yt_oPZT3lWGhOE.jpg", "", "mthumb") if (m.SRC / "yt_oPZT3lWGhOE.jpg").exists() else ""}<div><p class="kick">40th anniversary</p><b>Our Call: Faithful Then, Faithful Now</b><span class="msub">Celebrated as one family across 5 services, 28 to 30 August 2026.</span>{ext("https://www.youtube.com/watch?v=oPZT3lWGhOE", "Watch the service", "tlink")}</div></div></div>
   {img("yt_lSddDPRNCd8.jpg", "A Son is Given sermon series artwork", "fimg")}
 </div></section>
 
@@ -180,6 +181,10 @@ h1 em,h2 em{font-style:normal;color:var(--red)}
 .btag{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#e8e2e0}
 .bbody h3{font-family:var(--body);font-size:26px;font-weight:700;color:#fff;margin-top:8px;line-height:1.15;letter-spacing:-.01em}
 .bbody p:not(.btag){font-size:15px;color:#ece7e5;margin:8px 0 16px;max-width:34em}
+.bcard.solo img{left:auto;width:60%}
+.bcard.solo .bshade{background:linear-gradient(90deg,#111 40%,rgba(17,17,17,0) 62%)}
+.bcard.solo .bbody{max-width:46%}
+.bcard.solo:hover img{transform:none}
 /* story */
 .split2{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .split2.rev{grid-template-columns:1.1fr .9fr}
@@ -201,7 +206,7 @@ h1 em,h2 em{font-style:normal;color:var(--red)}
 .fimg{width:100%;border-radius:14px;box-shadow:0 30px 60px rgba(80,0,0,.18)}
 .mini{display:flex;gap:16px;align-items:center;margin-top:36px;padding-top:24px;border-top:1px solid #ecd3d3}
 .mini .mthumb{width:120px;border-radius:8px;aspect-ratio:16/9;object-fit:cover}
-.mini .kick{margin:0 0 2px}.mini b{display:block;color:var(--ink)}
+.mini .msub{display:block;font-size:14px;color:var(--mute)}.mini .kick{margin:0 0 2px}.mini b{display:block;color:var(--ink)}
 /* dark block */
 .dark2{background:#000;color:#cfcac8;padding:var(--s6) 0}
 .dark2 h2{color:#fff}
@@ -238,6 +243,8 @@ h1 em,h2 em{font-style:normal;color:var(--red)}
  h2{font-size:48px}
  .bento{grid-template-columns:1fr;grid-template-areas:"a" "b" "c" "d"}
  .bcard{min-height:420px}
+ .bcard.solo{min-height:560px}.bcard.solo img{width:100%;height:52%;inset:0 0 auto 0}
+ .bcard.solo .bshade{background:linear-gradient(180deg,rgba(17,17,17,0) 38%,#111 54%)}.bcard.solo .bbody{max-width:none}
  .split2,.split2.rev{grid-template-columns:1fr;gap:32px}
  .simg{aspect-ratio:4/3}
  .sgrid3{grid-template-columns:1fr}
@@ -258,6 +265,10 @@ def run():
         t = f.read_text()
         t = t.replace("family=Archivo:wght@700;900&", "family=Archivo:wdth,wght@62..125,700..900&")
         t = t.replace('<div class="dock" aria-hidden="true">', '<div class="dock" aria-hidden="true"><span class="dtext">Join us this weekend: Sat 7.30pm or Sun 10am at Touch Centre</span>')
+        if f.name == "next-steps.html":
+            a = t.index('<blockquote class="verse">"Go and make disciples')
+            b = t.index("</blockquote>", a) + len("</blockquote>")
+            t = t[:a] + img("ig-baptism-declaration.jpg", "New believers stand before the stage as the baptism declaration is read", "rimg") + t[b:]
         f.write_text(t)
     return list(dict.fromkeys(m.NEEDED))
 
