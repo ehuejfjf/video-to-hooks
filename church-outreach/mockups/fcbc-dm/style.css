@@ -304,7 +304,7 @@ h1 em,h2 em{font-style:normal;color:var(--red)}
 .bcard.solo:hover img{transform:none}
 .dock .btn{white-space:nowrap;flex:none}
 .dock .dtext{line-height:1.3}
-.nlist.light li{border-top:1px solid var(--line)}.nlist.light li>span{color:var(--red-ink)}
+.nlist.light li{border-top:1px solid var(--line)}.nlist.light li>span{color:#B00E1F}
 .forms{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px}.forms h3{font-size:21px}.forms .acts{margin-top:12px}
 @media(max-width:760px){.forms{grid-template-columns:1fr}}.nlist.light h3{color:var(--ink)}
 /* story */
@@ -355,6 +355,14 @@ h1 em,h2 em{font-style:normal;color:var(--red)}
 /* inner pages pick up the same type */
 .phead h1{font-size:clamp(48px,6vw,88px)}
 .ftr h2{font-family:var(--body);font-stretch:normal;font-variation-settings:normal;text-transform:uppercase;line-height:1.2}
+/* Warm sand background instead of white (change these three to try another accent) */
+:root{--paper:#F6EEE3;--cream:#ECDFCF;--soft:#fffdf9;--line:#e2d5c4}
+body,.hdr,.menu,.menu-btn{background:var(--paper)}
+.notice,.tint{background:var(--cream)}
+.hdr{border-bottom-color:var(--line)}
+.q,.chip,.flag,.forms .btn.line{background:var(--soft)}
+.feature{background:#F3DCD6}
+.mini{border-top-color:#e4c4bd}
 @media(max-width:1080px){.hsgrid{grid-template-columns:1fr 1fr;row-gap:22px}.sgrid3{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){
  .hero-in{margin-top:-80px;padding-bottom:32px}
