@@ -185,6 +185,11 @@ h1 em,h2 em{font-style:normal;color:var(--red)}
 .bcard.solo .bshade{background:linear-gradient(90deg,#111 40%,rgba(17,17,17,0) 62%)}
 .bcard.solo .bbody{max-width:46%}
 .bcard.solo:hover img{transform:none}
+.dock .btn{white-space:nowrap;flex:none}
+.dock .dtext{line-height:1.3}
+.nlist.light li{border-top:1px solid var(--line)}.nlist.light li>span{color:var(--red-ink)}
+.forms{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px}.forms h3{font-size:21px}.forms .acts{margin-top:12px}
+@media(max-width:760px){.forms{grid-template-columns:1fr}}.nlist.light h3{color:var(--ink)}
 /* story */
 .split2{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .split2.rev{grid-template-columns:1.1fr .9fr}
@@ -250,10 +255,114 @@ h1 em,h2 em{font-style:normal;color:var(--red)}
  .sgrid3{grid-template-columns:1fr}
  .scard2{grid-template-columns:1fr;padding:32px 24px;gap:12px}
  .acts .btn{flex:none}
- .dock{display:flex;left:0;right:0;bottom:0}.dock .dtext{font-size:13px}.dock .btn{width:auto}
+ .dock{display:flex;left:0;right:0;bottom:0;gap:12px;padding:10px 12px}.dock .dtext{font-size:13px}.dock .btn{width:auto;font-size:13px;padding:10px 14px}
 }
 @media(max-width:360px){.dock .dtext{display:none}}
 """
+
+
+CELL_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSfXcOEmrV9CPuW2gLQ8zXklGYPolKOi3LJGeohiS8LikHU-2A/viewform"
+FORMS = "https://www.fcbc.org.sg/sites/default/files/"
+m.DESC.update({
+    "cell-groups.html": "Find a cell group at FCBC: a few people who pray, read the Bible and care for each other. How to join.",
+    "encounter.html": "Encounter Weekend at FCBC: a weekend set apart to meet God. What happens and how to register.",
+    "baptism.html": "Get baptised at FCBC: send the membership form, attend one class, then be baptised at Touch Centre.",
+})
+
+
+def mail(addr):
+    return f'<a class="inline" href="mailto:{addr}">{addr}</a>'
+
+
+def extra_pages():
+    cell = m.phead("Find a cell group near you", "A few people who pray, read the Bible and look out for each other. It is where church starts to feel like family.", "dscf6981.jpg") + f'''
+<section class="sec"><div class="wrap split2">
+  <div><p class="kick">Why cell groups</p><h2>Church is more than Sunday.</h2>
+  <p class="body">FCBC has been a cell church since 1988. On the weekend we worship together as one big family. In a cell group you get to know a few people well, and they get to know you.</p>
+  <p class="body">Since 2002, our cell groups have followed the G12 vision: to go and make disciples of all nations.</p></div>
+  {img("ig-40th-family.jpg", "The FCBC family together for the 40th anniversary", "rimg")}
+</div></section>
+<section class="sec tint"><div class="wrap narrow">
+  <h2>How to join a cell group.</h2>
+  <ol class="hsteps">
+    <li><b>Fill in the form.</b> It is FCBC's own "Find me a cell group" form.</li>
+    <li><b>Get matched.</b> FCBC uses your answers to find a group that suits you.</li>
+    <li><b>Go to your first meeting.</b> Meet the people you will grow with.</li>
+  </ol>
+  <div class="acts">{ext(CELL_FORM, "Open the cell group form", "btn red")}<a class="tlink" href="mailto:connectwithus@fcbc.org.sg">Ask us first by email</a></div>
+  <p class="fine">The form opens on Google Forms, run by FCBC.</p>
+</div></section>
+<section class="sec"><div class="wrap">
+  <h2>Cell groups for every stage.</h2>
+  <ul class="mlist">
+    <li><a href="ministries.html#youth"><b>Teens, 13 to 19</b><span>Youth cells meet in schools and neighbourhoods, and on Saturdays at 5pm at Touch Centre.</span>{ARROW}</a></li>
+    <li><a href="ministries.html#chinese"><b>Mandarin and Hokkien</b><span>Services in Mandarin on Sunday 10am and in Hokkien on Saturday 2.30pm.</span>{ARROW}</a></li>
+    <li><a href="ministries.html#spm"><b>Deaf and special needs</b><span>The Special People Ministry meets at Blk 162 Bukit Merah Central.</span>{ARROW}</a></li>
+  </ul>
+</div></section>'''
+    m.page("cell-groups.html", "Find a cell group", cell, "next-steps.html")
+
+    objs = ["Experience repentance and the assurance of salvation", "Receive inner healing", "Be freed of past bondages", "Be filled with the Holy Spirit", "Receive visions"]
+    enc = m.phead("Encounter Weekend", "A weekend set apart to meet God. For anyone who wants to go deeper after coming to FCBC.", "worship-hands.jpg", "70% 30%") + f'''
+<section class="sec"><div class="wrap split2">
+  <div><p class="kick">What happens</p><h2>Five things God can do in one weekend.</h2>
+  <ol class="nlist light">{"".join(f'<li><span>{i:02d}</span><div><h3>{o}.</h3></div></li>' for i, o in enumerate(objs, 1))}</ol></div>
+  {img("worship-blue.jpg", "Worship leaders on stage under blue lights", "rimg")}
+</div></section>
+<section class="sec tint"><div class="wrap narrow">
+  <h2>How to sign up.</h2>
+  <ol class="hsteps">
+    <li><b>Find the next date.</b> Encounter Weekends are listed on FCBC's Equipping Schedule.</li>
+    <li><b>Register before the closing date.</b> Each weekend has its own registration period.</li>
+    <li><b>Questions?</b> Email Felicia Lee or Michael Leong at {mail("equip_admin@fcbc.org.sg")}.</li>
+  </ol>
+  <p class="body">{need("the next Encounter Weekend dates")}</p>
+  <div class="acts">{ext("https://www.fcbc.org.sg/equipping/equipping-schedule", "See the Equipping Schedule", "btn red")}<a class="tlink" href="next-steps.html">Back to next steps</a></div>
+</div></section>'''
+    m.page("encounter.html", "Encounter Weekend", enc, "next-steps.html")
+
+    bap = m.phead("Get baptised at FCBC", "Three steps: send the form, attend one class, then be baptised at Touch Centre.", "ig-baptism-pool.jpg", "50% 35%") + f'''
+<section class="sec"><div class="wrap split2">
+  <div><p class="kick">Three steps</p><h2>How to get baptised.</h2>
+  <ol class="hsteps">
+    <li><b>Send the form.</b> Fill in the membership application below and email it to {mail("membership@fcbc.org.sg")}. FCBC does not accept forms in person.</li>
+    <li><b>Attend one class.</b> The New Members' and Baptism Class runs on a Sunday, 1pm to 4pm. Lunch is provided.</li>
+    <li><b>Be baptised.</b> At the Baptism Service for your congregation at Touch Centre: Youth, English or Bilingual.</li>
+  </ol></div>
+  {img("ig-baptism-declaration.jpg", "New believers stand before the stage as the baptism declaration is read", "rimg")}
+</div></section>
+<section class="sec tint" id="forms"><div class="wrap narrow">
+  <h2>Download the membership form.</h2>
+  <p class="body">Use the same form whether you are joining by baptism, transfer or statement.</p>
+  <div class="forms">
+    <div><h3>Adults</h3><div class="acts">{ext(FORMS + "adult_membership_application_form_english_15032024.pdf", "English form (PDF)", "btn line")}{ext(FORMS + "adult_membership_application_form_chinese_15032024.pdf", "Chinese form (PDF)", "btn line")}</div></div>
+    <div><h3>Children</h3><div class="acts">{ext(FORMS + "child_membership_application_form_eng_31082022.pdf", "English form (PDF)", "btn line")}{ext(FORMS + "child_membership_application_form_chi_31082022.pdf", "Chinese form (PDF)", "btn line")}</div></div>
+  </div>
+</div></section>
+<section class="sec" id="dates"><div class="wrap narrow">
+  <h2>Baptism dates.</h2>
+  <p class="body">In 2026 there were five Baptism Service weekends at Touch Centre. The last ones were on 21 and 22 November. Register by the closing date, about two months before each service.</p>
+  <p class="body">{need("the 2027 baptism schedule")}</p>
+  <p class="fine">Questions? Call {"<a class=inline href=tel:+6564249400>6424 9400</a>"} or email {mail("membership@fcbc.org.sg")}.</p>
+  <blockquote class="verse">"Therefore go and make disciples of all nations, baptising them in the name of the Father and of the Son and of the Holy Spirit."<cite>Matthew 28:19</cite></blockquote>
+</div></section>'''
+    m.page("baptism.html", "Get baptised", bap, "next-steps.html")
+
+
+LINKS = [
+    ('href="https://www.fcbc.org.sg/pastoral-care/join-a-cell-group"', 'href="cell-groups.html"'),
+    ('href="https://www.fcbc.org.sg/equipping/equipping-schedule" class="btn red"', 'href="encounter.html" class="btn red"'),
+    ('href="https://www.fcbc.org.sg/pastoral-care/baptism"', 'href="baptism.html"'),
+    ('href="next-steps.html#cell"', 'href="cell-groups.html"'),
+    ('href="next-steps.html#encounter"', 'href="encounter.html"'),
+    ('href="next-steps.html#baptism"', 'href="baptism.html"'),
+    ("Find me a cell group ", "Find a cell group "),
+    ("See upcoming dates ", "What happens at Encounter "),
+    ("Baptism dates and forms ", "How to get baptised "),
+    ("Email the membership application to membership@fcbc.org.sg.", 'Email the membership application to <a class="inline" href="mailto:membership@fcbc.org.sg">membership@fcbc.org.sg</a>.'),
+    ("Questions? Email equip_admin@fcbc.org.sg", 'Questions? Email <a class="inline" href="mailto:equip_admin@fcbc.org.sg">equip_admin@fcbc.org.sg</a>'),
+    ("Write to connectwithus@fcbc.org.sg", 'Write to <a class="inline" href="mailto:connectwithus@fcbc.org.sg">connectwithus@fcbc.org.sg</a>'),
+]
 
 
 def run():
@@ -261,8 +370,11 @@ def run():
     m.build()
     m.NEEDED.clear()
     m.page("index.html", "Home", HOME)
+    extra_pages()
     for f in m.OUT.glob("*.html"):
         t = f.read_text()
+        for x, y in LINKS:
+            t = t.replace(x, y)
         t = t.replace("family=Archivo:wght@700;900&", "family=Archivo:wdth,wght@62..125,700..900&")
         t = t.replace('<div class="dock" aria-hidden="true">', '<div class="dock" aria-hidden="true"><span class="dtext">Join us this weekend: Sat 7.30pm or Sun 10am at Touch Centre</span>')
         if f.name == "next-steps.html":
@@ -270,6 +382,8 @@ def run():
             b = t.index("</blockquote>", a) + len("</blockquote>")
             t = t[:a] + img("ig-baptism-declaration.jpg", "New believers stand before the stage as the baptism declaration is read", "rimg") + t[b:]
         f.write_text(t)
+    names = sorted(f.name for f in m.OUT.glob("*.html") if f.name != "404.html")
+    (m.OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{m.BASE}{'' if n == 'index.html' else n}</loc></url>\n" for n in names) + "</urlset>\n")
     return list(dict.fromkeys(m.NEEDED))
 
 
