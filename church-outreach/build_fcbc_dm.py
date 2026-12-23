@@ -34,7 +34,7 @@ def quote(big, small, text, name, role):
 
 HOME = f'''
 <section class="hero">
-  {img("worship-hands.jpg", "A worship leader sings with her hand raised during a service", "hero-img", ' fetchpriority="high"')}
+  {img("ig-40th-family.jpg", "Hundreds of FCBC members together in the church hall for the 40th anniversary", "hero-img", ' fetchpriority="high"')}
   <div class="hero-in">
     <p class="kick light">Weekend services at Touch Centre, Marine Parade</p>
     <h1>A church home for <em>your whole family.</em></h1>
@@ -55,7 +55,7 @@ HOME = f'''
   <div class="bento">
     {card("wide solo", "Weekend services", "First-time guests / English and Bilingual", "Find your seat this weekend.",
           "Saturday 7.30pm in English. Sunday 10am in Mandarin and English. About two hours, with prayer at the end.",
-          cta("Plan your visit", "btn red"), img("ig-40th-family.jpg", "Hundreds of FCBC members together for the 40th anniversary celebration"))}
+          cta("Plan your visit", "btn red"), img("worship-hands.jpg", "Hands raised in worship"))}
     {card("", "GKidz", "Parents / 18 months to 12 years", "Kids learn to love God here.",
           "Classes run while you worship, at the 7.30pm and 10am services.",
           btn("visit.html#gkidz", "See GKidz classes", "btn line-w"), img("dsc_8218.jpg", "Children and leaders at a GKidz event"))}
@@ -192,7 +192,9 @@ h1 em,h2 em{font-style:normal;color:var(--red)}
 @media(max-width:760px){.forms{grid-template-columns:1fr}}.nlist.light h3{color:var(--ink)}
 .bcard video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 video.clip{background:#111;display:block}
-.hero video.hero-img{filter:brightness(.62) contrast(1.05)}
+.hero img.hero-img{object-position:50% 74%;-webkit-mask-image:linear-gradient(180deg,#000 78%,transparent 100%);mask-image:linear-gradient(180deg,#000 78%,transparent 100%)}
+.hero:has(img.hero-img) .hero-in{margin-top:clamp(-90px,-5vw,-36px);padding-top:0}
+.bcard.solo video{left:auto;width:60%}
 .hero{position:relative}
 .vpause{position:absolute;z-index:3;right:16px;top:16px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.45);color:#fff;font-size:14px;cursor:pointer;display:grid;place-items:center}
 .vpause:hover{background:rgba(0,0,0,.7)}
@@ -255,6 +257,8 @@ body,.hdr,.menu,.menu-btn{background:var(--paper)}
 @media(max-width:1080px){.hsgrid{grid-template-columns:1fr 1fr;row-gap:22px}.sgrid3{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){
  .hero-in{margin-top:-80px;padding-bottom:32px}
+ .hero:has(img.hero-img) .hero-in{margin-top:-28px}
+ .bcard.solo video{width:100%;height:52%;inset:0 0 auto 0}
  .hero h1{font-size:54px}
  .hrow2 .btn{flex:none}
  .hsgrid div{justify-content:flex-start}.hsgrid b{font-size:34px}
