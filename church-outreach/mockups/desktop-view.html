@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Desktop view on your phone</title><meta name="robots" content="noindex">
+<style>html,body{margin:0;background:#222;font:14px system-ui,sans-serif;color:#fff}
+.bar{position:sticky;top:0;z-index:2;display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 10px;background:#111}
+.bar a{color:#fff}select{font-size:14px;padding:6px;border-radius:6px}
+#wrap{position:relative;overflow:hidden}iframe{border:0;width:1440px;transform-origin:0 0;background:#fff;display:block}</style></head><body>
+<div class="bar"><select id="pg" aria-label="Page"></select><span>Desktop width 1440px</span></div>
+<div id="wrap"><iframe id="f" title="Desktop preview"></iframe></div>
+<script>
+var site=(new URLSearchParams(location.search).get('site'))||'fcbc-dm';
+var pages=['index','visit','watch','next-steps','cell-groups','encounter','baptism','ministries','about','give','contact'];
+var sel=document.getElementById('pg'),f=document.getElementById('f'),w=document.getElementById('wrap');
+pages.forEach(function(p){var o=document.createElement('option');o.value=p;o.textContent=p==='index'?'Home':p.replace('-',' ');sel.appendChild(o);});
+function fit(){var s=innerWidth/1440;f.style.transform='scale('+s+')';try{var h=f.contentDocument.documentElement.scrollHeight;f.style.height=h+'px';w.style.height=(h*s)+'px';}catch(e){f.style.height='9000px';w.style.height=(9000*s)+'px';}}
+function go(p){f.src=site+'/'+p+'.html';}
+f.addEventListener('load',function(){fit();setTimeout(fit,1500);setTimeout(fit,4000);
+ try{var n=f.contentWindow.location.pathname.split('/').pop().replace('.html','');if(pages.indexOf(n)>=0)sel.value=n;
+ f.contentDocument.querySelectorAll('a[href]').forEach(function(a){if(/^https?:/.test(a.getAttribute('href')))a.target='_top';});}catch(e){}});
+sel.addEventListener('change',function(){go(sel.value);scrollTo(0,0);});addEventListener('resize',fit);go('index');
+</script></body></html>
