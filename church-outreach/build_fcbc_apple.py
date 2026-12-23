@@ -27,74 +27,124 @@ def tile(cls, title, sub, links, pic):
 HOME = f'''
 <section class="hero">
   <div class="hcopy">
-    <p class="eyebrow">FCBC, Marine Parade and Suntec</p>
-    <h1>Find your church family this weekend.</h1>
-    <p class="hsub">Saturday 7.30pm or Sunday 10am. With classes for kids.</p>
-    <div class="tlinks">{cta("Plan your visit", "btn red")}{more("watch.html", "Watch a sermon")}</div>
+    <p class="eyebrow">Faith Community Baptist Church, Singapore</p>
+    <h1>A church home for your whole family.</h1>
+    <p class="hsub">Join the FCBC family this weekend. Saturday 7.30pm or Sunday 10am at Touch Centre, Marine Parade.</p>
+    <div class="tlinks">{cta("Plan your visit", "btn red")}{more("#times", "See service times")}</div>
   </div>
   {img("worship-hands.jpg", "A worship leader sings with her hand raised during a service", "hero-img", ' fetchpriority="high"')}
 </section>
 
 <section class="stats" aria-labelledby="st"><div class="wrap">
-  <h2 id="st">A church in Singapore since 1986.</h2>
+  <h2 id="st">Faithful then. Faithful now.</h2>
+  <p class="psub">God has been faithful to FCBC for 40 years. This is what that looks like today.</p>
   <div class="sgrid4">
-    <div><b>40</b><span>years of FCBC</span></div>
-    <div><b>5</b><span>congregations, in English, Chinese and Hokkien, plus youth and kids</span></div>
-    <div><b>3</b><span>locations: Marine Parade, Suntec and Bukit Merah</span></div>
-    <div><b>200+</b><span>volunteers in our worship ministry</span></div>
+    <div><i>01</i><b>40</b><span>years in Singapore, since 1986</span></div>
+    <div><i>02</i><b>5</b><span>congregations: English, Chinese, Hokkien, youth and kids</span></div>
+    <div><i>03</i><b>1,600</b><span>seats at Touch Centre, our home since 1993</span></div>
+    <div><i>04</i><b>943</b><span>people baptised in 2003, our most in a single year</span></div>
   </div>
 </div></section>
 
+<section class="fit"><div class="wrap">
+  <h2>FCBC is for you if...</h2>
+  <ol class="fitlist">
+    <li><span>01</span><h3>New to church, or coming back.</h3><p>You have never been to church, or it has been a long time. You are welcome here, just as you are today.</p></li>
+    <li><span>02</span><h3>Looking for people, not a crowd.</h3><p>You want friends who know your name and pray with you. That is what our cell groups are for.</p></li>
+    <li><span>03</span><h3>Bringing the whole family.</h3><p>Kids go to GKidz. Teens go to Youth. Grandparents can worship in Mandarin or Hokkien.</p></li>
+  </ol>
+  <p class="fitnote">If one of these is you, keep reading. If you are ready now, <a class="inline" href="visit.html">plan your visit</a>.</p>
+</div></section>
+
 <section class="times" id="times"><div class="wrap">
-  <h2>Pick your service.</h2>
+  <h2>Pick the service that fits you.</h2>
   <p class="psub">All four meet at Touch Centre, 3 Marine Parade Central. Nearest MRT: <span class="mrt"><span>TE26</span>Marine Parade</span></p>
   <div class="cards">
-    <div class="card"><span class="day">Saturday</span><b>7.30pm</b><h3>English</h3><p>Kids' classes available</p></div>
-    <div class="card"><span class="day">Sunday</span><b>10am</b><h3>Bilingual</h3><p>Mandarin and English. Kids' classes available</p></div>
-    <div class="card"><span class="day">Saturday</span><b>5pm</b><h3>Youth</h3><p>Ages 13 to 19</p></div>
-    <div class="card"><span class="day">Saturday</span><b>2.30pm</b><h3>Hokkien</h3><p>For Hokkien speakers</p></div>
+    <div class="card"><span class="day">Saturday</span><b>7.30pm</b><h3>English</h3><p>With GKidz for children</p></div>
+    <div class="card"><span class="day">Sunday</span><b>10am</b><h3>Bilingual</h3><p>Mandarin and English, with GKidz</p></div>
+    <div class="card"><span class="day">Saturday</span><b>5pm</b><h3>Youth</h3><p>For ages 13 to 19</p></div>
+    <div class="card"><span class="day">Saturday</span><b>2.30pm</b><h3>Hokkien</h3><p>Worship in Hokkien</p></div>
   </div>
   <div class="tlinks c">{cta("Plan your visit", "btn red")}{more("visit.html#locations", "Suntec and Bukit Merah times")}</div>
   <ul class="yes" aria-label="Good to know">
-    <li>Kids' classes run during the 7.30pm and 10am services</li>
-    <li>Services in English, Mandarin, Hokkien and for youth</li>
     <li>Doors open 20 to 30 minutes before each service</li>
+    <li>Our welcome team will show you where to go</li>
+    <li>GKidz runs during the 7.30pm and 10am services</li>
     <li>A short walk from Marine Parade MRT</li>
   </ul>
 </div></section>
 
-<section class="tiles" aria-label="More at FCBC">
-  {tile("light wide", "Your first visit.", "About two hours. Arrive 20 minutes early and our welcome team will show you around.",
+<section class="tiles" aria-label="Life at FCBC">
+  {tile("light wide", "Your first visit takes about two hours.", "Live worship, a message from the Bible, and prayer at the end for anyone who wants it.",
         cta("Plan your visit", "btn red") + more("visit.html#faq", "First-time questions"),
         img("hosts-screen.jpg", "Two service hosts welcome the congregation on stage"))}
-  {tile("dark", "A Son is Given.", "Our Christmas series on Isaiah 9:6.",
+  {tile("dark", "This Christmas: A Son is Given.", "A series on Isaiah 9:6. Watch it before you come.",
         more("https://www.youtube.com/watch?v=lSddDPRNCd8", "Watch the latest", True) + more("watch.html", "All sermons"),
         img("yt_lSddDPRNCd8.jpg", "A Son is Given sermon series artwork"))}
-  {tile("light", "GKidz.", "Classes from 18 months to 12 years, during the Saturday 7.30pm and Sunday 10am services.",
-        more("visit.html#gkidz", "See kids' classes"), img("dsc_8218.jpg", "Children and leaders at a GKidz event"))}
-  {tile("light", "Youth.", "Saturdays at 5pm, for ages 13 to 19.",
+  {tile("light", "GKidz: church your kids will love.", "Classes from 18 months to 12 years, while you worship.",
+        more("visit.html#gkidz", "See the GKidz classes"), img("dsc_8218.jpg", "Children and leaders at a GKidz event"))}
+  {tile("light", "Youth: Saturdays at 5pm.", "For ages 13 to 19. Encounter God. Empower Youth. Engage Community. Enjoy Family.",
         more("ministries.html#youth", "Meet FCBC Youth"), img("dscf0487.jpg", "Young people worshipping at a youth service"))}
-  {tile("dark", "Belong in a cell group.", "A few people who meet each week to pray, read the Bible and look out for each other.",
-        more("next-steps.html#cell", "How to join"), img("dscf6981.jpg", "Young people in a cell group smiling together"))}
-  {tile("red forty", "40 years of God's faithfulness.", "1986 to 2026. Faithful then, faithful now.",
-        more("https://www.youtube.com/watch?v=oPZT3lWGhOE", "Watch the anniversary service", True), '<div class="big40" aria-hidden="true">40</div>')}
+  {tile("dark", "Do life together in a cell group.", "A cell church since 1988. Meet each week to pray, read the Bible and care for each other.",
+        more("next-steps.html#cell", "Find a cell group"), img("dscf6981.jpg", "Young people in a cell group smiling together"))}
 </section>
 
+<section class="story"><div class="wrap">
+  <h2>From 1986 to five congregations today.</h2>
+  <p class="psub">Here is our story so far.</p>
+  <ol class="tl">
+    <li><b>1986</b><p>FCBC begins. Our volunteers start caring for latchkey kids, the start of TOUCH Community Services.</p></li>
+    <li><b>1988</b><p>We become a cell church.</p></li>
+    <li><b>1993</b><p>Touch Centre opens in Marine Parade, with 1,600 seats.</p></li>
+    <li><b>2003</b><p>943 people are baptised, the most in our history.</p></li>
+    <li><b>2014</b><p>We plant FCBC Sendai in Japan.</p></li>
+    <li><b>2019</b><p>Senior Pastor Daniel Khong and Deputy Senior Pastor Serene Tang lead the church.</p></li>
+    <li><b>2026</b><p>We turn 40. Our call: faithful then, faithful now.</p></li>
+  </ol>
+  <div class="mission"><h3>Our mission has not changed.</h3>
+    <p>To Preach the Gospel<br>To Build the Church<br>To Serve the Nations<br>To Bless Society</p></div>
+  <div class="tlinks c">{more("https://www.youtube.com/watch?v=oPZT3lWGhOE", "Watch our 40th anniversary service", True)}{more("about.html", "Read our full story")}</div>
+</div></section>
+
 <section class="quote-sec"><div class="wrap">
-  <h2>What people say about FCBC.</h2>
-  <blockquote>{need("a short story from a member or newcomer, with their name and permission")}</blockquote>
+  <h2>In their own words.</h2>
+  <blockquote class="real">"I enjoy serving in SPM as I can share with a group of men and women who come to service faithfully every week. I see the joy in their eyes as they join in the worship session and I hope to help them grow deeper in the Lord, and help them grow in the Word, so that they are also empowered by the Holy Spirit."
+  <cite>An Li Ming, Special People Ministry volunteer, from fcbc.org.sg</cite></blockquote>
+  <p class="morequote">{need("a newcomer's story, with their name and permission")}</p>
+</div></section>
+
+<section class="paths"><div class="wrap">
+  <h2>Where should you start?</h2>
+  <p class="psub">Choose the one that sounds most like you.</p>
+  <div class="plist2">
+    <a href="visit.html"><h3>I have never been to FCBC.</h3><p>Come for a weekend service. Here is everything you need to know.</p><span class="go">Plan your visit</span></a>
+    <a href="next-steps.html#cell"><h3>I have visited and want to belong.</h3><p>Join a cell group near where you live, work or study.</p><span class="go">Find a cell group</span></a>
+    {ext(m.RESPOND, '<h3>I have decided to follow Jesus.</h3><p>Tell us, so we can pray with you and help you take your next step.</p><span class="go">Fill in the I&#39;ve Responded form</span>')}
+    {ext("https://fcbc.sg/volunteer", '<h3>I want to serve.</h3><p>Serve in GKidz, the Special People Ministry and more.</p><span class="go">Volunteer with us</span>')}
+  </div>
 </div></section>
 
 <section class="lead-sec"><div class="wrap">
   <h2>Led by Senior Pastor Daniel Khong.</h2>
-  <p class="psub">With Deputy Senior Pastor Serene Tang, since 2019. FCBC was founded in 1986 by Apostle Lawrence Khong and Rev Dr Nina Khong.</p>
+  <p class="psub">With Deputy Senior Pastor Serene Tang, since 2019. FCBC was founded in 1986 by Apostle Lawrence Khong and Rev Dr Nina Khong, now our Apostolic Overseers.</p>
   <p>{need("photo of Senior Pastor Daniel Khong and Deputy Senior Pastor Serene Tang")}</p>
-  <div class="tlinks c">{more("about.html", "About FCBC")}</div>
+  <div class="tlinks c">{more("about.html", "Meet our leaders")}</div>
+</div></section>
+
+<section class="hfaq"><div class="wrap narrow">
+  <h2>Your questions, answered.</h2>
+  <div class="faq">
+    <details><summary>How long is a service?</summary><p>About two hours. There is live worship, a message from the Bible and a time of prayer at the end.</p></details>
+    <details><summary>What do I do with my kids?</summary><p>Bring them to GKidz, for ages 18 months to 12 years. It runs during the Saturday 7.30pm and Sunday 10am services. Registration closes 5 minutes after the service starts.</p></details>
+    <details><summary>I don't speak much English. Is there a service for me?</summary><p>Yes. Sunday 10am is Bilingual, in Mandarin and English. Saturday 2.30pm is in Hokkien. Both are at Touch Centre.</p></details>
+    <details><summary>Can I watch online first?</summary><p>Yes. Watch a recent sermon on our <a class="inline" href="watch.html">Watch page</a> or on YouTube.</p></details>
+  </div>
+  <div class="tlinks c">{more("visit.html#faq", "More first-time questions")}</div>
 </div></section>
 
 <section class="final"><div class="wrap">
-  <h2>We saved you a seat.</h2>
-  <p class="psub">Saturday 7.30pm or Sunday 10am at Touch Centre, 3 Marine Parade Central. We would love to meet you.</p>
+  <h2>We saved you a seat this weekend.</h2>
+  <p class="psub">Come once and meet the FCBC family. Saturday 7.30pm or Sunday 10am at Touch Centre, 3 Marine Parade Central.</p>
   <div class="tlinks c">{cta("Plan your visit", "btn red")}{more("https://www.google.com/maps/dir/?api=1&destination=" + TC[4], "Get directions", True)}</div>
 </div></section>'''
 
@@ -204,6 +254,41 @@ h2{max-width:none}
 .tile:active img{filter:brightness(.92)}
 .chip:active,.faq summary:active{opacity:.7}
 @media(max-width:760px){.yes{grid-template-columns:1fr;gap:12px;max-width:22em}.yes li{font-size:16px}}
+/* copy-led sections */
+.sgrid4 i{display:block;font-style:normal;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:8px;letter-spacing:.04em}
+.stats .psub{margin-top:12px}
+.fit{padding:96px 0;background:var(--cream)}
+.fit h2,.paths h2,.story h2,.hfaq h2{font-size:clamp(32px,4.4vw,56px);text-align:center}
+.fitlist{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+.fitlist li{background:#fff;border-radius:18px;padding:28px 26px}
+.fitlist span{font-size:13px;font-weight:600;color:var(--red-ink)}
+.fitlist h3{font-size:22px;margin-top:10px}
+.fitlist p{color:var(--mute);margin-top:8px}
+.fitnote{text-align:center;margin-top:32px;font-size:19px}
+.story{padding:96px 0;text-align:center}
+.tl{list-style:none;max-width:680px;margin:48px auto 0;text-align:left;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 26px 28px}
+.tl li:before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--red-ink)}
+.tl b{font-family:var(--head);font-size:21px;font-weight:600;color:var(--ink)}
+.tl p{color:var(--mute);margin-top:2px}
+.mission{max-width:680px;margin:40px auto 0;background:var(--red-ink);color:#fff;border-radius:18px;padding:32px 28px}
+.mission h3{color:#fff;font-size:21px}
+.mission p{margin-top:12px;font-family:var(--head);font-weight:600;font-size:clamp(24px,3vw,32px);line-height:1.3}
+.quote-sec blockquote.real{max-width:760px;margin:32px auto 0;font-family:var(--head);font-size:clamp(20px,2.2vw,26px);line-height:1.4;color:var(--ink);font-weight:500}
+.real cite{display:block;font:400 15px var(--body);color:var(--mute);margin-top:18px;font-style:normal}
+.morequote{margin-top:28px}
+.paths{padding:96px 0;background:var(--cream);text-align:center}
+.plist2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:44px;text-align:left}
+.plist2 a{display:block;background:#fff;border-radius:18px;padding:28px 26px;transition:transform .2s,box-shadow .2s}
+.plist2 a:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.plist2 a:active{transform:scale(.98)}
+.plist2 h3{font-size:22px}
+.plist2 p{color:var(--mute);margin-top:6px}
+.plist2 .go{display:inline-block;margin-top:14px;color:var(--red-ink)}
+.plist2 .go:after{content:" ›";font-size:1.3em}
+.hfaq{padding:96px 0}
+.hfaq .tlinks{margin-top:20px}
+@media(max-width:760px){.fit,.story,.paths,.hfaq{padding:64px 0}.fitlist,.plist2{grid-template-columns:1fr;gap:12px}.fitlist{margin-top:32px}.sgrid4 b{font-size:44px}}
 /* inner pages */
 .phead{padding:72px 0 0;border:0;text-align:center}
 .phin{grid-template-columns:1fr;gap:40px}
